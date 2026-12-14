@@ -164,13 +164,17 @@ function showError(field, message) {
 function validateForm(formData) {
   const values = Object.fromEntries(formData.entries());
   const depth = Number(values.score);
+  const validDate = /^\d{4}-\d{2}-\d{2}$/.test(values.date)
+    && !Number.isNaN(new Date(`${values.date}T00:00:00`).getTime())
+    && getLocalDateString(new Date(`${values.date}T00:00:00`)) === values.date
+    && values.date <= getLocalDateString();
   const checks = {
     name: values.name.trim() ? "" : "Enter a monitoring point or location name.",
     area: values.area.trim() ? "" : "Enter the tole or area.",
     ward: Number.isInteger(Number(values.ward)) && Number(values.ward) >= 1 && Number(values.ward) <= 14 ? "" : "Choose a valid ward number.",
     category: values.category ? "" : "Choose a record type.",
     score: Number.isFinite(depth) && depth >= 0 && depth <= 100 ? "" : "Enter a depth between 0 and 100 metres.",
-    date: /^\\d{4}-\\d{2}-\\d{2}$/.test(values.date) && !Number.isNaN(new Date(`${values.date}T00:00:00`).getTime()) && values.date <= getLocalDateString() ? "" : "Choose a valid date today or earlier.",
+    date: validDate ? "" : "Choose a valid date today or earlier.",
     details: values.details.trim().length >= 10 ? "" : "Add at least 10 characters about the measurement.",
     source: values.source.trim().length >= 3 ? "" : "Describe the source of this measurement."
   };
