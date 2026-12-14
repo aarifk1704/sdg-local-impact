@@ -122,6 +122,7 @@ function render() {
   elements.resultCount.textContent = `${visibleRecords.length} RECORD${visibleRecords.length === 1 ? "" : "S"}`;
   elements.resultDescription.textContent = `Showing ${visibleRecords.length} of ${records.length} monitoring readings`;
   renderSummary(visibleRecords);
+  renderDepthChart(visibleRecords);
 }
 
 function handleCardClick(event) {
@@ -193,23 +194,113 @@ function handleFormSubmit(event) {
   document.querySelector("#explore").scrollIntoView({ behavior: "smooth" });
 }
 
+const THEME_NAMES = ["light","dark","ocean","forest","sunset","lavender","rose","high-contrast"];
+
 function setupTheme() {
-  const toggle = document.querySelector("#theme-toggle");
+  const picker = document.querySelector("#theme-picker");
   const savedTheme = readStorage(STORAGE_KEYS.theme, "light");
-  document.documentElement.dataset.theme = savedTheme;
-  toggle.setAttribute("aria-pressed", String(savedTheme === "dark"));
-  toggle.innerHTML = savedTheme === "dark" ? "☀ <span>Theme</span>" : "☾ <span>Theme</span>";
-  toggle.addEventListener("click", () => {
-    const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  const initialTheme = THEME_NAMES.includes(savedTheme) ? savedTheme : "light";
+  document.documentElement.dataset.theme = initialTheme;
+  picker.value = initialTheme;
+  picker.addEventListener("change", () => {
+    const nextTheme = THEME_NAMES.includes(picker.value) ? picker.value : "light";
     document.documentElement.dataset.theme = nextTheme;
-    toggle.setAttribute("aria-pressed", String(nextTheme === "dark"));
-    toggle.innerHTML = nextTheme === "dark" ? "☀ <span>Theme</span>" : "☾ <span>Theme</span>";
     saveStorage(STORAGE_KEYS.theme, nextTheme);
+  });
+}
+
+function renderDepthChart(visibleRecords) {
+  const bands = [
+    { label: "Below 4 m", min: -Infinity, max: 4, color: "#4f9d83" },
+    { label: "4–5 m", min: 4, max: 5, color: "#8bbf65" },
+    { label: "5–6 m", min: 5, max: 6, color: "#e4b85c" },
+    { label: "6–7 m", min: 6, max: 7, color: "#df8a55" },
+    { label: "7 m and deeper", min: 7, max: Infinity, color: "#a66c9e" }
+  ];
+  const depths = visibleRecords.map(record => Number(record.depth_m ?? record.score)).filter(Number.isFinite);
+  const counts = bands.map(band => depths.filter(depth => depth >= band.min && depth < band.max).length);
+  const total = counts.reduce((sum, count) => sum + count, 0);
+  const pie = document.querySelector("#depth-pie");
+  const legend = document.querySelector("#chart-legend");
+  document.querySelector("#chart-total").textContent = `${total} reading${total === 1 ? "" : "s"}`;
+  document.querySelector("#pie-center").innerHTML = `${total}<small>records</small>`;
+  if (!total) {
+    pie.style.background = "conic-gradient(#d8dfd9 0deg 360deg)";
+    pie.setAttribute("aria-label", "No measurements available for this selection");
+    legend.innerHTML = '<li class="legend-empty">No readings to chart. Clear filters to see all data.</li>';
+    return;
+  }
+  let angle = 0;
+  const slices = [];
+  bands.forEach((band, index) => {
+    if (!counts[index]) return;
+    const nextAngle = angle + (counts[index] / total) * 360;
+    slices.push(`${band.color} ${angle.toFixed(2)}deg ${nextAngle.toFixed(2)}deg`);
+    angle = nextAngle;
+  });
+  pie.style.background = `conic-gradient(${slices.join(",")})`;
+  pie.setAttribute("aria-label", bands.map((band, index) => `${band.label}: ${counts[index]} readings`).join("; "));
+  legend.innerHTML = bands.map((band, index) => {
+    const percentage = total ? Math.round((counts[index] / total) * 100) : 0;
+    return `<li><span class="legend-swatch" style="--swatch:${band.color}"></span><span>${band.label}</span><strong>${counts[index]} · ${percentage}%</strong></li>`;
+  }).join("");
+}
+
+function setupChatbot() {
+  const panel = document.querySelector("#chat-panel");
+  const launcher = document.querySelector("#chat-launcher");
+  const messages = document.querySelector("#chat-messages");
+  const input = document.querySelector("#chat-input");
+  const addMessage = (message, sender) => {
+    const bubble = document.createElement("p");
+    bubble.className = sender === "user" ? "user-message" : "bot-message";
+    bubble.textContent = message;
+    messages.append(bubble);
+    messages.scrollTop = messages.scrollHeight;
+  };
+  const answer = question => {
+    const q = question.toLowerCase();
+    if (q.includes("depth") || q.includes("metre") || q.includes("meter")) return "Ground-to-water depth is the distance from the ground surface to the water level inside the monitored well. A larger number means the water surface is deeper below ground at that monitoring point.";
+    if (q.includes("safe") || q.includes("drink") || q.includes("quality")) return "This dataset measures water level only. It does not test bacteria, chemicals, or drinking-water quality. Do not use these readings to decide whether water is safe to drink; use a certified water-quality test.";
+    if (q.includes("source") || q.includes("data") || q.includes("record")) return "The readings are transcribed from the publicly available Groundwater Monitoring System page for Balkawa TW-01. They are secondary published measurements, not measurements collected by this website or its student author.";
+    if (q.includes("theme") || q.includes("colour") || q.includes("color")) return "Use the Theme selector in the top navigation. There are eight choices: Light, Dark, Ocean, Forest, Sunset, Lavender, Rose and High contrast. Your choice is saved on this device.";
+    if (q.includes("chart") || q.includes("pie")) return "The pie chart groups the visible readings into five depth bands. Search and filters update the chart so it always matches the records currently displayed.";
+    if (q.includes("contact") || q.includes("phone") || q.includes("email") || q.includes("support")) return "For official local enquiries, contact Golbazar Ward 11 at +977 9852837013 or golbazarmun11@gmail.com. The municipality office lists +977 9852837117 and info@golbazarmun.gov.np. These are municipal contacts, not a website helpdesk.";
+    if (q.includes("favourite") || q.includes("save")) return "Select the heart on a record to save it. Use the Saved only filter to see favourites. Saved items are stored in this browser on this device.";
+    if (q.includes("hello") || q.includes("hi")) return "Hello! Ask me about water depth, the dataset source, the chart, themes, or official municipal contacts.";
+    return "I can help with water-depth meaning, drinking-water safety, data sources, the pie chart, themes, favourites and official municipal contacts. Try one of those topics.";
+  };
+  const ask = question => {
+    const clean = question.trim().slice(0, 240);
+    if (!clean) return;
+    addMessage(clean, "user");
+    addMessage(answer(clean), "bot");
+  };
+  launcher.addEventListener("click", () => {
+    const opening = panel.hidden;
+    panel.hidden = !opening;
+    launcher.setAttribute("aria-expanded", String(opening));
+    if (opening) input.focus();
+  });
+  document.querySelector("#chat-close").addEventListener("click", () => {
+    panel.hidden = true;
+    launcher.setAttribute("aria-expanded", "false");
+    launcher.focus();
+  });
+  document.querySelector("#chat-form").addEventListener("submit", event => {
+    event.preventDefault();
+    ask(input.value);
+    input.value = "";
+    input.focus();
+  });
+  document.querySelectorAll("[data-question]").forEach(button => {
+    button.addEventListener("click", () => ask(button.dataset.question));
   });
 }
 
 function initialise() {
   setupTheme();
+  setupChatbot();
   elements.search.addEventListener("input", render);
   elements.category.addEventListener("change", render);
   elements.sort.addEventListener("change", render);
