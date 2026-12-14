@@ -1,57 +1,48 @@
 # Sources and data provenance
 
-**Study area:** Balkawa, Golbazar Municipality, Ward No. 11, Siraha, Madhesh Province, Nepal  
+**Study area:** Golbazar Municipality, Siraha, Madhesh Province, Nepal  
 **Topic:** Groundwater-level monitoring (UN Sustainable Development Goal 6 — Clean Water and Sanitation)
 
-## Primary dataset used
+## Primary monitoring dataset
 
-**Groundwater Monitoring System — Golbazaar & Karjanha Municipalities, Siraha; Balkawa Ward 11, Tubewell TW-01.**
+The nine records in `data.json` represent nine separately identified monitoring wells in Golbazar Municipality. The Groundwater Monitoring System lists additional wells in the municipality, but only wells for which a published reading could be verified were included in this version.
 
-- Source page: https://nrm.com.np/golbazaar/tubewell/14
-- Monitoring page identifies the point as Balkawa, Ward 11, Tubewell 01.
-- The public page describes a monitoring programme in Golbazar and Karjanha implemented by CSDS for Welthungerhilfe and SABAL Nepal.
-- The page publishes a dated log of groundwater depth readings. The 33 records in `data.json` are transcribed from the visible log entries dated 2025-04-09 through 2026-08-16.
-- Fields transcribed: recorded date, ground-to-water depth (m), raw device reading (m), and fixed opening-to-ground offset (0.22 m).
-- Accessed: 14 December 2026.
-- Data type: **published secondary monitoring data**, not measurements personally taken by the student.
-- Scope limitation: all 33 rows refer to the same monitoring point (TW-01). They are repeated measurements over time, not 33 different locations, households, or independent wells.
+| Monitoring point | Ward | Date | Ground-to-water depth | Opening offset | Source |
+|---|---:|---|---:|---:|---|
+| Jaruwa · TW-03 | 3 | 2026-12-01 | 13.86 m | 0.60 m | https://nrm.com.np/golbazaar/tubewell/17 |
+| Choharwa · TW-04 | 4 | 2025-04-28 | 7.30 m | 0.40 m | https://nrm.com.np/golbazaar/tubewell/25 |
+| Nipane Magartol · TW-05 | 5 | 2026-07-17 | 6.67 m | 0.45 m | https://nrm.com.np/golbazaar/tubewell/24 |
+| Choharwa · TW-07 | 7 | 2026-06-01 | 12.12 m | 0.82 m | https://nrm.com.np/golbazaar/tubewell/19 |
+| Janta School · TW-16 | 8 | 2026-08-16 | 13.71 m | 0.26 m | https://nrm.com.np/golbazaar/tubewell/18 |
+| Danda Tol · TW-10 | 10 | 2026-08-16 | 31.42 m | 0.79 m | https://nrm.com.np/golbazaar/tubewell/13 |
+| Balkawa · TW-01 | 11 | 2026-08-16 | 6.25 m | 0.22 m | https://nrm.com.np/golbazaar/tubewell/14 |
+| Kashipur · TW-13 | 13 | 2026-08-15 | 1.25 m | 0.90 m | https://nrm.com.np/golbazaar/tubewell/23 |
+| Salhes Temple · TW-14 | 13 | 2026-08-15 | 2.19 m | 0.46 m | https://nrm.com.np/golbazaar/tubewell/21 |
 
-## How to interpret the measurements
+**Primary source:** Groundwater Monitoring System — Golbazaar & Karjanha Municipalities, Siraha: https://nrm.com.np/golbazaar/tubewell/14 and individual monitoring-point pages listed above. Accessed 14 December 2026.
 
-“Ground to water” is the reported depth in metres below ground level. A larger number means the measured water surface is farther below the ground at that monitoring point; it does not by itself establish water quality, potability, household access, or water availability. The raw device reading and fixed opening offset are retained separately in the JSON for transparency. Do not treat these as a water-quality test.
+**Important scope note:** these are published secondary measurements transcribed from the monitoring system. They were not personally collected by the student. The 9 rows refer to 9 different wells, not 9 households. The official monitoring system's directory lists further points (including Dohatiya, CDO Tol, Dharmpur Road and Betauna), but those were not added because I could not verify a specific measurement for them in the retrieved source pages. No missing values have been estimated or invented.
 
-The public page describes seasonal fluctuation in this shallow aquifer. The website presents the source's measured values and dates without claiming that this single monitoring point represents all of Ward 11.
+## Measurement interpretation
+
+“Ground to water” is the distance in metres from the ground reference to the water level in the monitored well. A larger value means the water surface is deeper below ground at that point. It does not establish water quality, potability, household access, or conditions at every well in the municipality.
 
 ## Official administrative reference
 
-**Golbazar Municipality — Ward directory**
-
-- URL: https://www.golbazarmun.gov.np/list-all-ward/
-- Use: Confirms Ward No. 11 is named Balkawa.
-- Accessed: 14 December 2026.
+Golbazar Municipality — Ward directory: https://www.golbazarmun.gov.np/list-all-ward/  
+Use: administrative ward information.
 
 ## United Nations SDG reference
 
-- United Nations, Goal 6 — Clean Water and Sanitation: https://sdgs.un.org/goals/goal6
-- Use: Explains the global goal context; it is not a source of local measurements.
+United Nations, Goal 6 — Clean Water and Sanitation: https://sdgs.un.org/goals/goal6
 
-## Data integrity and assignment note
+## Official local contact details displayed
 
-The records in `data.json` are genuine, publicly published measurements from the cited monitoring page, with source attribution. They were transcribed for this student project; the student did not personally visit the well or operate the monitoring equipment. If the assignment specifically requires 15 records personally collected by the student, this public dataset does **not** satisfy that separate fieldwork requirement. Ask the instructor whether a cited secondary dataset is acceptable, or collect the required primary observations independently.
+These are public municipal contacts, not a helpdesk operated by this student website.
 
-No readings, dates, sites, or water-quality results have been invented. The contribution form saves new entries only in the visitor's own browser and does not publish them to the shared dataset.
+- Ward No. 11 office: +977 9852837013; golbazarmun11@gmail.com. https://golbazarmun.gov.np/en/elected-officials
+- Golbazar Municipality office: +977 9852837117; info@golbazarmun.gov.np. https://www.golbazarmun.gov.np/contact-us/
 
-## Dataset inventory
+## Data integrity
 
-There are 33 dated readings in `data.json`, all from Balkawa monitoring point TW-01. Each record includes a stable ID, location, ward, category, date, depth, raw reading, fixed offset, explanatory note, and source URL.
-
-
-## Official local contact details displayed on the website
-
-These contacts are reproduced from Golbazar Municipality's public website. They are municipal office contacts, not a helpdesk operated by this student website.
-
-- **Ward No. 11 office:** +977 9852837013; golbazarmun11@gmail.com. Source: municipality elected officials listing: https://golbazarmun.gov.np/en/elected-officials
-- **Golbazar Municipality office:** +977 9852837117; info@golbazarmun.gov.np. Source: official municipal contact page: https://www.golbazarmun.gov.np/contact-us/
-- Accessed: 14 December 2026.
-
-The built-in chatbot is a local rule-based FAQ helper. It does not contact municipal staff, receive live support requests, or use an external AI service.
+The nine included records each identify a distinct monitoring point. The website's contribution form saves visitor entries only in that visitor's browser and does not publish them to the shared dataset. If the assignment requires at least 15 personally collected records, this nine-record secondary dataset does not satisfy that requirement; collect additional primary observations or obtain instructor approval for secondary data.
