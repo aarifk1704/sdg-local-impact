@@ -1,32 +1,51 @@
 # AI usage log
 
-This project used ChatGPT as a coding and learning assistant. The student must review, test, understand and personalise every part before submission. This log should be updated honestly as the project is developed.
+This project used ChatGPT as a coding and learning assistant. I must review, test, understand and personalise every part before submission.
 
-## Five important prompts and how I used the answers
+## Important prompts and how the answers were used
 
-| Prompt used | How the answer was used / checked |
+| Prompt / request | How it was used and what must be checked |
 |---|---|
-| 1. Help me plan a one-page SDG 11 local impact website using HTML, CSS and plain JavaScript. | Used to plan the page sections and project file structure. I checked the plan against the assignment brief. |
-| 2. Explain how to load a JSON file with fetch() and render cards with JavaScript. | Used as a starting point for the data-loading and card-rendering functions. I must test the fetch request on GitHub Pages and through a local development server. |
-| 3. Show how search, category filters and sorting can work together on an array of objects. | Used to draft the filtering and sorting logic. I should test combinations of search terms, categories and sort options. |
-| 4. Explain localStorage, favourites and event delegation in beginner-friendly language. | Used to implement saved favourites and a single click listener on the card container. I should explain and test these features myself. |
-| 5. Help me validate a form and show errors beside fields without using a framework. | Used to draft client-side validation and local browser storage for new submissions. I must verify invalid and valid inputs. |
+| Plan a one-page SDG local impact website using HTML, CSS and plain JavaScript. | Used to plan the original project structure and page sections. |
+| Explain loading JSON with `fetch()`, rendering cards, filtering and sorting. | Used to implement the data loading and client-side exploration features. |
+| Explain `map()`, `filter()`, `reduce()`, event delegation and `localStorage`. | Used in the record list, summary calculation and favourites feature. |
+| Improve the visual design and add a theme toggle. | Used to add responsive theme styling and a saved light/dark preference. |
+| Find genuine published information for Golbazar Ward 11. | A public groundwater monitoring log for Balkawa Ward 11, Tubewell TW-01 was located and its dated readings transcribed to `data.json`. The source and limitations are documented in `sources.md`. |
+
+## Data provenance and limitations
+
+The 33 entries in `data.json` are published monitoring readings from one monitoring point, Balkawa TW-01. They are not 33 different locations, not household surveys, and not measurements personally collected by the student. The source URL and the fields transcribed are documented in `sources.md`.
+
+Ground-to-water depth is not a water-quality result and does not prove that water is safe to drink. The project was refocused from SDG 11 waste management to SDG 6 clean water and sanitation so the published dataset and project topic match.
+
+If the assignment requires 15 records personally collected by the student, this secondary dataset does not satisfy that separate requirement. I must confirm with my instructor or conduct the required primary fieldwork.
+
+## Work completed with AI assistance
+
+- Built the HTML, CSS and JavaScript static website.
+- Implemented JSON loading, search, filtering, sorting, favourites and a validated contribution form.
+- Added a light/dark theme toggle.
+- Transcribed and attributed 33 published water-level measurements for Balkawa TW-01.
+- Updated project documentation to distinguish published secondary data from personal fieldwork.
+
+## Work I must still do and verify myself
+
+- Open the live website and test it on a phone and laptop.
+- Test search, depth sorting, favourites, theme persistence and invalid/valid form inputs.
+- Capture actual Chrome/Edge DevTools Network screenshots and record real response headers and cache behaviour in `NETWORK.md`.
+- Run `nslookup aarifk1704.github.io` on my computer and paste the actual output into `NETWORK.md`.
+- Run Lighthouse on the deployed website and save the genuine report; do not invent scores.
+- Make at least one code change independently and write what I changed and understood.
+- If required by the rubric, make meaningful commits on at least five separate days without backdating.
 
 ## One limitation / potentially unhelpful AI output
 
-AI-generated code can contain assumptions or bugs and does not prove that real-world information is correct. In particular, generated sample local records would not count as personally collected field data. I will not present invented records as genuine. I will check each observation in Ward 11 myself and document its source in `sources.md`.
+AI-generated code and transcribed public data can contain mistakes. I must compare the JSON values against the source page, test the website in a browser, and be able to explain the code during the viva.
 
-## Work I must do myself
+## My own code change
 
-- Personally collect at least 15 real observations in Golbazar Municipality Ward 11.
-- Verify each record and complete `sources.md`.
-- Test the website on a phone and laptop, including keyboard navigation.
-- Capture actual Network and DNS evidence for `NETWORK.md`.
-- Run Lighthouse and save the real report.
-- Make at least one code change independently and describe it here:
-
-**My own code change:** To be completed by me after I make and understand a change.
+To be completed by me after I make and understand an independent change.
 
 ## Viva preparation
 
-I should be able to explain fetch(), JSON, map(), filter(), reduce(), DOM rendering, event delegation, form validation, localStorage, responsive CSS, Git commits and the difference between a static site and a server-backed dynamic site.
+I should be able to explain `fetch()`, JSON, `map()`, `filter()`, `reduce()`, DOM rendering, event delegation, form validation, `localStorage`, responsive CSS, Git commits, groundwater depth units, and the difference between a static site and a server-backed dynamic site.
