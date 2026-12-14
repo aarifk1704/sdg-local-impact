@@ -9,14 +9,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3">
-  <script src="script.js?v=3" defer></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="script.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <nav class="nav wrap" aria-label="Main navigation">
-      <a class="brand" href="#top" aria-label="Golbazar Ward 11 home"><span class="brand-mark" aria-hidden="true">G</span><span>LOCAL<span class="brand-light"> WATER WATCH</span></span></a>
+      <a class="brand" href="#top" aria-label="Golbazar Municipality Groundwater Watch home"><span class="brand-mark" aria-hidden="true">G</span><span>LOCAL<span class="brand-light"> WATER WATCH</span></span></a>
       <div class="nav-links"><a href="#explore">Explore</a><a href="#about">About the project</a><a href="#report">Add an observation</a></div>
       <div class="nav-actions"><label class="theme-picker-label" for="theme-picker">Theme</label><select class="theme-picker" id="theme-picker" aria-label="Choose website colour theme"><option value="light">Light</option><option value="dark">Dark</option><option value="ocean">Ocean</option><option value="forest">Forest</option><option value="sunset">Sunset</option><option value="lavender">Lavender</option><option value="rose">Rose</option><option value="high-contrast">High contrast</option></select><a class="nav-cta" href="#report">Contribute <span aria-hidden="true">↗</span></a></div>
     </nav>
@@ -28,7 +28,7 @@
         <div class="hero-copy">
           <p class="eyebrow"><span class="pulse"></span> COMMUNITY WATER MONITORING <span class="eyebrow-line"></span> SDG 6</p>
           <h1>Know your<br><span>groundwater.</span><br>Understand your ward.</h1>
-          <p class="hero-intro">A local view of published groundwater-level measurements from the Balkawa monitoring tubewell in Golbazar Municipality, Ward No. 11.</p>
+          <p class="hero-intro">Explore published groundwater-level measurements from separately identified monitoring wells across Golbazar Municipality, Siraha, Nepal.</p>
           <div class="hero-actions"><a class="button button-light" href="#explore">Explore local records <span aria-hidden="true">↓</span></a><a class="text-link" href="#about">Why this matters <span aria-hidden="true">↗</span></a></div>
           <div class="hero-note"><span class="note-icon" aria-hidden="true">◎</span><span>LOCAL FOCUS<br><strong>Golbazar Municipality · Siraha, Nepal</strong></span></div>
         </div>
@@ -48,7 +48,7 @@
       <div class="section-kicker">THE GROUNDWATER SNAPSHOT</div>
       <div class="stats-heading"><h2 id="snapshot-title">What the monitoring record shows.</h2><p>Published measurements from separate monitoring wells across Golbazar Municipality.</p></div>
       <div class="stats-grid">
-        <article class="stat-card stat-primary"><span class="stat-label">MONITORING READINGS</span><strong id="total-records">0</strong><span class="stat-foot">Published monitoring points</span><span class="stat-symbol" aria-hidden="true">↗</span></article>
+        <article class="stat-card stat-primary"><span class="stat-label">MONITORING READINGS</span><strong id="total-records">0</strong><span class="stat-foot">Published well records</span><span class="stat-symbol" aria-hidden="true">↗</span></article>
         <article class="stat-card"><span class="stat-label">MONITORING LOCATIONS</span><strong id="area-count">0</strong><span class="stat-foot">Distinct monitoring wells</span><span class="stat-symbol" aria-hidden="true">⌖</span></article>
         <article class="stat-card"><span class="stat-label">AVERAGE WATER DEPTH</span><strong id="average-score">—</strong><span class="stat-foot">Ground to water · metres</span><span class="stat-symbol" aria-hidden="true">✳</span></article>
         <article class="stat-card"><span class="stat-label">FAVOURITES</span><strong id="favourite-count">0</strong><span class="stat-foot">Records saved on this device</span><span class="stat-symbol" aria-hidden="true">♡</span></article>
@@ -87,7 +87,8 @@
         <form class="report-form" id="record-form" novalidate>
           <div class="form-heading"><span>WATER-LEVEL CONTRIBUTION</span><span class="form-required">* REQUIRED</span></div>
           <div class="form-row"><label for="place-name">Monitoring point / location *</label><input id="place-name" name="name" type="text" maxlength="70" required placeholder="e.g. Balkawa tubewell TW-01"><small class="field-error" id="name-error"></small></div>
-          <div class="form-row two-col"><div><label for="tole-name">Tole / area *</label><input id="tole-name" name="area" type="text" maxlength="60" required placeholder="Your tole"><small class="field-error" id="area-error"></small></div><div><label for="record-category">Record type *</label><select id="record-category" name="category" required><option value="">Choose one</option><option value="groundwater">Groundwater measurement</option></select><small class="field-error" id="category-error"></small></div></div>
+          <div class="form-row two-col"><div><label for="tole-name">Tole / area *</label><input id="tole-name" name="area" type="text" maxlength="60" required placeholder="Your tole"><small class="field-error" id="area-error"></small></div><div><label for="ward-number">Ward number *</label><select id="ward-number" name="ward" required><option value="">Choose ward</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option></select><small class="field-error" id="ward-error"></small></div></div>
+          <div class="form-row"><label for="record-category">Record type *</label><select id="record-category" name="category" required><option value="">Choose one</option><option value="groundwater">Groundwater measurement</option></select><small class="field-error" id="category-error"></small></div></div>
           <div class="form-row two-col"><div><label for="score">Ground-to-water depth (metres) *</label><input id="score" name="score" type="number" min="0" max="100" step="0.01" required placeholder="e.g. 5.40"><small class="field-error" id="score-error"></small></div><div><label for="checked-date">Date checked *</label><input id="checked-date" name="date" type="date" required><small class="field-error" id="date-error"></small></div></div>
           <div class="form-row"><label for="record-details">Measurement notes *</label><textarea id="record-details" name="details" rows="3" maxlength="300" required placeholder="Describe the measurement and where it came from…"></textarea><small class="field-error" id="details-error"></small></div>
           <div class="form-row"><label for="source-type">Measurement source *</label><select id="source-type" name="source" required><option value="">Choose a source</option><option value="Published monitoring data">Published monitoring data</option><option value="Personal measurement">Personal measurement</option><option value="Municipal information">Municipal information</option></select><small class="field-error" id="source-error"></small></div>
