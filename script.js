@@ -19,6 +19,8 @@ const elements = {
 let records = [];
 let favourites = readStorage(STORAGE_KEYS.favourites, []);
 let submissions = readStorage(STORAGE_KEYS.submissions, []);
+if (!Array.isArray(favourites)) favourites = [];
+if (!Array.isArray(submissions)) submissions = [];
 
 function readStorage(key, fallback) {
   try {
