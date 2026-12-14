@@ -1,4 +1,4 @@
-const DATA_URL = "data.json";
+const DATA_URL = "data.json?v=3";
 const STORAGE_KEYS = { favourites: "golbazarWard11Favourites", submissions: "golbazarWard11Submissions", theme: "golbazarWard11Theme" };
 const CATEGORY_LABELS = { groundwater: "Groundwater monitoring" };
 
@@ -48,7 +48,7 @@ async function loadRecords() {
     const data = await response.json();
     if (!Array.isArray(data)) throw new Error("data.json must contain an array.");
     records = [...data, ...submissions];
-    elements.status.textContent = `Loaded ${data.length} published monitoring readings for Balkawa TW-01. Personal browser submissions are shown separately on this device.`;
+    elements.status.textContent = `Loaded ${data.length} distinct published monitoring points across Golbazar Municipality. Personal browser submissions are shown separately on this device.`;
   } catch (error) {
     console.error("Unable to load data.json:", error);
     records = [...submissions];
@@ -63,7 +63,7 @@ function getVisibleRecords() {
   const category = elements.category.value;
   const savedOnly = elements.favouritesOnly.checked;
   const filtered = records.filter(record => {
-    const searchable = [record.name, record.area, record.details, record.category, record.date].join(" ").toLowerCase();
+    const searchable = [record.name, record.area, record.details, record.category, record.date, record.ward, record.source].join(" ").toLowerCase();
     return searchable.includes(searchTerm)
       && (category === "all" || record.category === category)
       && (!savedOnly || favourites.includes(record.id));
@@ -88,7 +88,7 @@ function renderCard(record) {
         <button class="save-button" type="button" data-action="favourite" data-id="${escapeHTML(record.id)}" aria-label="${isSaved ? "Remove from" : "Add to"} favourites" aria-pressed="${isSaved}">${isSaved ? "♥" : "♡"}</button>
       </div>
       <h3>${escapeHTML(record.name)}</h3>
-      <span class="card-area">⌖ ${escapeHTML(record.area)} · Ward 11</span>
+      <span class="card-area">⌖ ${escapeHTML(record.area)} · Ward ${escapeHTML(record.ward ?? "—")}</span>
       <p class="card-details">${escapeHTML(record.details)}</p>
       <div class="water-depth"><strong>${Number.isFinite(depth) ? depth.toFixed(2) : "—"} m</strong><span>Ground to water</span></div>
       <div class="card-footer"><span>Measured: ${formatDate(record.date)}</span><span class="score">${sourceLabel}</span></div>
@@ -108,7 +108,7 @@ function formatDate(value) {
 }
 
 function renderSummary(visibleRecords) {
-  const uniqueAreas = new Set(visibleRecords.map(record => String(record.area).toLowerCase()));
+  const uniqueAreas = new Set(visibleRecords.map(record => `${String(record.area).toLowerCase()}|${record.ward}`));
   const depths = visibleRecords.map(record => Number(record.depth_m ?? record.score)).filter(Number.isFinite);
   const average = depths.length ? (depths.reduce((total, depth) => total + depth, 0) / depths.length).toFixed(2) : "—";
   document.querySelector("#total-records").textContent = visibleRecords.length;
@@ -200,13 +200,16 @@ const THEME_NAMES = ["light","dark","ocean","forest","sunset","lavender","rose",
 
 function setupTheme() {
   const picker = document.querySelector("#theme-picker");
+  if (!picker) return;
   const savedTheme = readStorage(STORAGE_KEYS.theme, "light");
   const initialTheme = THEME_NAMES.includes(savedTheme) ? savedTheme : "light";
-  document.documentElement.dataset.theme = initialTheme;
+  document.documentElement.setAttribute("data-theme", initialTheme);
+  document.body.setAttribute("data-theme", initialTheme);
   picker.value = initialTheme;
   picker.addEventListener("change", () => {
     const nextTheme = THEME_NAMES.includes(picker.value) ? picker.value : "light";
-    document.documentElement.dataset.theme = nextTheme;
+    document.documentElement.setAttribute("data-theme", nextTheme);
+    document.body.setAttribute("data-theme", nextTheme);
     saveStorage(STORAGE_KEYS.theme, nextTheme);
   });
 }
@@ -225,7 +228,9 @@ function renderDepthChart(visibleRecords) {
   const pie = document.querySelector("#depth-pie");
   const legend = document.querySelector("#chart-legend");
   document.querySelector("#chart-total").textContent = `${total} reading${total === 1 ? "" : "s"}`;
-  document.querySelector("#pie-center").innerHTML = `${total}<small>records</small>`;
+  document.querySelector("#pie-center").textContent = String(total);
+  const pieLabel = document.querySelector("#pie-center-label");
+  if (pieLabel) pieLabel.textContent = "monitoring points";
   if (!total) {
     pie.style.background = "conic-gradient(#d8dfd9 0deg 360deg)";
     pie.setAttribute("aria-label", "No measurements available for this selection");
