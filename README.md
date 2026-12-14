@@ -12,6 +12,8 @@ Organise observations that the student personally collects in Ward 11 and help l
 - Search, category filtering and sorting.
 - Summary values calculated from the currently visible records with `reduce()`.
 - Favourite records stored in browser `localStorage`.
+- Optional light/dark theme preference stored in `localStorage`.
+- Official municipal ward-directory context identifies Ward 11 as Balkawa.
 - Validated contribution form; new records are stored locally in the submitting browser.
 - Responsive layout using CSS Grid and Flexbox, with semantic HTML and keyboard focus styles.
 
@@ -32,7 +34,7 @@ Because the page uses `fetch()` to load JSON, do not open `index.html` directly 
 
 ## Data integrity — important
 
-The assignment requires at least 15 genuine local records collected by the student. The current `data.json` is deliberately an empty array. Add only observations personally checked in Ward 11, with at least five fields including a number and category. Document the source and collection date for every record in `sources.md`. Do not submit invented data as field research.
+The assignment requires at least 15 genuine local records collected by the student. The current `data.json` is deliberately an empty array. Public reference links and a possible published groundwater dataset are documented separately in `sources.md`; these have not been mislabelled as personal field observations. Add only observations personally checked in Ward 11, with at least five fields including a number and category. Document the source and collection date for every record in `sources.md`. Do not submit invented data as field research.
 
 Submissions made through the website are saved only in the visitor's own browser using `localStorage`; they are not sent to GitHub or shared with other visitors. Transfer verified records into `data.json` yourself before final submission.
 
