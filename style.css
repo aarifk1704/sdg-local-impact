@@ -283,3 +283,64 @@ html[data-theme] .hero{background:var(--forest)!important}
  .chatbot{right:12px;bottom:12px}
  .chat-panel{right:-2px;width:min(350px,calc(100vw - 24px))}
 }
+
+
+/* Contribution form refinement and subtle motion */
+.report-section{position:relative;overflow:hidden}
+.report-section:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;right:-210px;top:5%;background:radial-gradient(circle,rgba(112,160,125,.10),transparent 68%);pointer-events:none}
+.report-grid{position:relative;align-items:start}
+.report-copy{position:sticky;top:110px}
+.report-copy h2{max-width:520px;line-height:1.08}
+.report-copy h2 span{color:var(--forest)}
+.contribution-steps{display:grid;gap:14px;margin-top:34px;max-width:360px}
+.contribution-steps>div{display:flex;align-items:center;gap:14px;padding:13px 15px;border:1px solid rgba(83,117,91,.16);border-radius:13px;background:rgba(255,255,255,.42);transition:transform .22s ease,border-color .22s ease,background .22s ease}
+.contribution-steps>div:hover{transform:translateX(5px);border-color:rgba(83,117,91,.38);background:rgba(255,255,255,.75)}
+.contribution-steps>div>span,.form-section-label>span{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:10px;background:var(--forest);color:#fff;font:800 11px Manrope,sans-serif}
+.contribution-steps p{display:grid;gap:1px;margin:0}
+.contribution-steps strong{font:700 12px Manrope,sans-serif;color:var(--ink)}
+.contribution-steps small{font-size:11px;color:var(--muted)}
+.report-form{position:relative;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 55px rgba(24,55,37,.09);animation:form-rise .65s cubic-bezier(.2,.75,.25,1) both}
+.report-form:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--forest),#91b86b,var(--orange))}
+.form-heading{align-items:flex-start;margin-bottom:26px;color:var(--ink);letter-spacing:0}
+.form-eyebrow{font-size:9px;letter-spacing:1.5px;font-weight:800;color:var(--muted)}
+.form-heading h3{margin:5px 0 2px;font:800 clamp(21px,2vw,27px) Manrope,sans-serif;letter-spacing:-.8px;color:var(--ink)}
+.form-heading p{margin:0;color:var(--muted);font-size:11px}
+.form-heading p b,.form-row label b{color:#c06d4c}
+.form-step{padding:7px 10px;border-radius:8px;background:var(--mint);color:var(--forest);font:800 11px Manrope,sans-serif;white-space:nowrap}
+.form-step i{font-style:normal;opacity:.5}
+.form-section-label{display:flex;align-items:center;gap:10px;margin:25px 0 15px;padding-bottom:10px;border-bottom:1px solid var(--line);color:var(--ink);font:800 10px Manrope,sans-serif;letter-spacing:1px}
+.form-section-label>span{width:25px;height:25px;flex-basis:25px;border-radius:8px;font-size:9px}
+.form-row{margin-bottom:17px}
+.form-row label{font-size:12px;color:var(--ink);margin-bottom:8px}
+.form-row input,.form-row select,.form-row textarea{min-height:48px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:13px "DM Sans",sans-serif;transition:border-color .2s ease,box-shadow .2s ease,background .2s ease,transform .2s ease}
+.form-row textarea{min-height:108px;line-height:1.6;resize:vertical}
+.form-row input:hover,.form-row select:hover,.form-row textarea:hover{border-color:#9ab39d}
+.form-row input:focus,.form-row select:focus,.form-row textarea:focus{outline:0;border-color:var(--forest);background:var(--white);box-shadow:0 0 0 4px rgba(91,133,99,.13)}
+.form-row input::placeholder,.form-row textarea::placeholder{color:var(--muted);opacity:.8}
+.form-row input[aria-invalid="true"],.form-row select[aria-invalid="true"],.form-row textarea[aria-invalid="true"]{border-color:#c65c4c;background:rgba(198,92,76,.045)}
+.field-hint{display:block;margin-top:6px;color:var(--muted);font-size:10px;line-height:1.5}
+.field-meta{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.character-count{font-size:10px;color:var(--muted);white-space:nowrap}
+.input-with-unit{position:relative}
+.input-with-unit input{padding-right:70px!important}
+.input-with-unit>span{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:10px;font-weight:700;pointer-events:none}
+.local-save-note{display:flex;align-items:flex-start;gap:11px;margin:23px 0 16px;padding:13px 14px;border:1px solid var(--line);border-radius:11px;background:var(--paper)}
+.local-save-note>span{font-size:17px}
+.local-save-note p{margin:0;color:var(--muted);font-size:10px;line-height:1.6}
+.local-save-note strong{color:var(--ink);font-size:11px}
+.submit-button{min-height:52px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:11px;font-size:13px;transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+.submit-button:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(20,55,35,.18);filter:brightness(1.06)}
+.submit-button:active{transform:translateY(0) scale(.99)}
+.form-feedback{min-height:18px;line-height:1.55;font-size:11px}
+.field-error{font-size:10px;font-weight:600}
+.form-row:has(.field-error:not(:empty)){animation:field-shake .24s ease}
+html[data-theme] .contribution-steps>div{background:var(--white)!important;border-color:var(--line)!important}
+html[data-theme] .contribution-steps strong,html[data-theme] .form-heading h3,html[data-theme] .form-row label,html[data-theme] .form-section-label{color:var(--ink)!important}
+html[data-theme] .form-row input,html[data-theme] .form-row select,html[data-theme] .form-row textarea{background:var(--paper)!important;color:var(--ink)!important;border-color:var(--line)!important}
+html[data-theme] .form-row input:focus,html[data-theme] .form-row select:focus,html[data-theme] .form-row textarea:focus{background:var(--white)!important}
+html[data-theme] .local-save-note{background:var(--paper)!important;border-color:var(--line)!important}
+@keyframes form-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes field-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+@media(max-width:760px){.report-copy{position:static}.contribution-steps{grid-template-columns:1fr;max-width:none;margin-top:24px}.report-form{animation:none}}
+@media(max-width:540px){.form-heading h3{font-size:21px}.form-section-label{margin-top:21px}.form-row.two-col{gap:0}.local-save-note{margin-top:18px}}
+@media(prefers-reduced-motion:reduce){.report-form,.contribution-steps>div,.submit-button{animation:none!important;transition:none!important}}
