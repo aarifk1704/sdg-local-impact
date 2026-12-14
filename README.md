@@ -11,7 +11,7 @@ Make a dated local groundwater monitoring series easier to explore. This is a st
 - `data.json` contains **9 distinct monitoring-point records** transcribed from the public Balkawa Ward 11, Tubewell TW-01 monitoring log.
 - Primary source: https://nrm.com.np/golbazaar/tubewell/14
 - The source page identifies the monitoring point as Balkawa, Ward 11 and provides ground-to-water depth, raw device reading, and a fixed opening-to-ground offset.
-- All 9 rows are time-series readings from **one well**, not 33 different places or households.
+- All 9 rows are time-series readings from **one well**, not 9 different monitoring wells across 8 tole/ward combinations.
 - These are published secondary measurements, not observations personally collected by the student. See `sources.md` for full provenance and limitations.
 
 ## Features
