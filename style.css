@@ -372,3 +372,12 @@ html[data-theme] .contribution-notice strong{color:var(--ink)!important}
  .report-form .two-col{grid-template-columns:1fr;gap:0}
  .contribution-intro h2{font-size:26px}
 }
+
+
+/* Final polish: make source attribution clear and keep cards tidy */
+.card-footer{flex-wrap:wrap;align-items:center}
+.source-link{display:inline-flex;align-items:center;gap:4px;color:var(--forest);font-size:10px;font-weight:700;text-decoration:none;white-space:nowrap}
+.source-link:hover{text-decoration:underline;text-underline-offset:3px}
+.source-link:focus-visible{outline:2px solid var(--forest);outline-offset:3px;border-radius:3px}
+.source-link-muted{color:var(--muted);font-weight:500}
+@media(max-width:420px){.card-footer{align-items:flex-start;flex-direction:column;gap:7px}}
