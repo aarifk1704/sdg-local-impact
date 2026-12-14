@@ -294,7 +294,7 @@ function setupChatbot() {
     if (q.includes("chart") || q.includes("pie")) return "The pie chart groups the visible readings into five depth bands. Search and filters update the chart so it always matches the records currently displayed.";
     if (q.includes("contact") || q.includes("phone") || q.includes("email") || q.includes("support")) return "For official local enquiries, contact Golbazar Ward 11 at +977 9852837013 or golbazarmun11@gmail.com. The municipality office lists +977 9852837117 and info@golbazarmun.gov.np. These are municipal contacts, not a website helpdesk.";
     if (q.includes("favourite") || q.includes("save")) return "Select the heart on a record to save it. Use the Saved only filter to see favourites. Saved items are stored in this browser on this device.";
-    if (/\\b(hello|hi|hey)\\b/.test(q)) return "Hello! Ask me about water depth, the dataset source, the chart, themes, favourites, or official municipal contacts.";
+    if (q === "hi" || q === "hello" || q === "hey" || q.startsWith("hello ") || q.startsWith("hey ")) return "Hello! Ask me about water depth, the dataset source, the chart, themes, favourites, or official municipal contacts.";
     return "I can help with water-depth meaning, drinking-water safety, data sources, the pie chart, themes, favourites and official municipal contacts. Try one of those topics.";
   };
   const ask = question => {
