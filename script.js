@@ -306,9 +306,25 @@ function setupChatbot() {
   });
 }
 
+function setupContributionForm() {
+  const details = document.querySelector("#record-details");
+  const counter = document.querySelector("#details-count");
+  const date = document.querySelector("#checked-date");
+  if (date) date.max = new Date().toISOString().slice(0, 10);
+  if (details && counter) {
+    const updateCount = () => {
+      counter.textContent = `${details.value.length} / 300`;
+      counter.classList.toggle("near-limit", details.value.length >= 270);
+    };
+    details.addEventListener("input", updateCount);
+    updateCount();
+  }
+}
+
 function initialise() {
   setupTheme();
   setupChatbot();
+  setupContributionForm();
   elements.search.addEventListener("input", render);
   elements.category.addEventListener("change", render);
   elements.sort.addEventListener("change", render);
