@@ -59,3 +59,13 @@ If the assignment requires 15 records personally collected by the student, the 3
 - Official Golbazar Ward directory: https://www.golbazarmun.gov.np/list-all-ward/
 - Monitoring data: https://nrm.com.np/golbazaar/tubewell/14
 - Repository: https://github.com/aarifk1704/sdg-local-impact
+
+
+## Additional user-friendly features
+
+- **Eight colour themes:** Light, Dark, Ocean, Forest, Sunset, Lavender, Rose and High contrast. The selected theme is remembered in this browser.
+- **Interactive pie chart:** the chart groups visible groundwater readings into depth ranges and updates when search or filters change.
+- **FAQ chatbot:** a small rule-based assistant explains the measurement, data source, chart, themes and official contact details. It is not a generative-AI service or a live agent.
+- **Public municipal contacts:** Ward 11 office phone +977 9852837013 and golbazarmun11@gmail.com; municipal office +977 9852837117 and info@golbazarmun.gov.np. These are official public municipal contacts, not a dedicated helpdesk for this student website.
+
+The pie chart shows only the distribution of measured depth values. It must not be interpreted as a water-quality result or a percentage of safe/unsafe water.
