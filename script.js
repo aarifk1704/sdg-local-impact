@@ -1,5 +1,5 @@
 const DATA_URL = "data.json";
-const STORAGE_KEYS = { favourites: "golbazarWard11Favourites", submissions: "golbazarWard11Submissions" };
+const STORAGE_KEYS = { favourites: "golbazarWard11Favourites", submissions: "golbazarWard11Submissions", theme: "golbazarWard11Theme" };
 const CATEGORY_LABELS = { waste: "Waste collection", litter: "Litter / dumping", "public-bin": "Public bins", drainage: "Drainage / sanitation", other: "Other" };
 
 const elements = {
@@ -190,8 +190,8 @@ function handleFormSubmit(event) {
   document.querySelector("#explore").scrollIntoView({ behavior: "smooth" });
 }
 
-function initialise() {
-  elements.search.addEventListener("input", render);
+function setupTheme() {\n  const toggle = document.querySelector("#theme-toggle");\n  const savedTheme = readStorage(STORAGE_KEYS.theme, "light");\n  document.documentElement.dataset.theme = savedTheme;\n  toggle.setAttribute("aria-pressed", String(savedTheme === "dark"));\n  toggle.innerHTML = savedTheme === "dark" ? "☀ <span>Theme</span>" : "☾ <span>Theme</span>";\n  toggle.addEventListener("click", () => {\n    const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";\n    document.documentElement.dataset.theme = nextTheme;\n    toggle.setAttribute("aria-pressed", String(nextTheme === "dark"));\n    toggle.innerHTML = nextTheme === "dark" ? "☀ <span>Theme</span>" : "☾ <span>Theme</span>";\n    saveStorage(STORAGE_KEYS.theme, nextTheme);\n  });\n}\n\nfunction initialise() {
+  setupTheme();\n  elements.search.addEventListener("input", render);
   elements.category.addEventListener("change", render);
   elements.sort.addEventListener("change", render);
   elements.favouritesOnly.addEventListener("change", render);
