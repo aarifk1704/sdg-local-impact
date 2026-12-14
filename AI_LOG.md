@@ -49,3 +49,16 @@ To be completed by me after I make and understand an independent change.
 ## Viva preparation
 
 I should be able to explain `fetch()`, JSON, `map()`, `filter()`, `reduce()`, DOM rendering, event delegation, form validation, `localStorage`, responsive CSS, Git commits, groundwater depth units, and the difference between a static site and a server-backed dynamic site.
+
+
+## Additional interface work
+
+- Added eight user-selectable colour themes and saved the preference in browser storage.
+- Added a pie chart that recalculates from the currently visible depth records.
+- Added a rule-based FAQ chatbot. It does not connect to a live agent or an AI API.
+- Added official public contact details for Golbazar Municipality and Ward 11. These are municipal contacts, not support staff for this student website.
+- Added a high-contrast theme, visible keyboard focus, responsive chart/chat layouts and reduced-motion support.
+
+## Verification still required
+
+The source files were reviewed for element IDs, theme options, chart hooks, and chatbot hooks. I have not run a real browser automation, cross-device test, or Lighthouse audit in this editing environment. The student must test the deployed site and record actual results rather than claiming unperformed tests.
