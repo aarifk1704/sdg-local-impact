@@ -1,21 +1,32 @@
-# Golbazar Ward 11 — Local Impact Tracker
+# Balkawa Ward 11 — Groundwater Watch
 
-A student-built SDG 11 community information site focused on waste management, sanitation and public cleanliness in Golbazar Municipality, Ward No. 11, Siraha, Madhesh Province, Nepal.
+A student-built local information site presenting published groundwater-level monitoring readings for Balkawa, Golbazar Municipality, Ward No. 11, Siraha, Madhesh Province, Nepal. The project is framed around **UN SDG 6: Clean Water and Sanitation**.
 
 ## Project goal
 
-Organise observations that the student personally collects in Ward 11 and help local people explore information by location and category. This is a student research project, not an official municipal monitoring system.
+Make a dated local groundwater monitoring series easier to explore. This is a student information project, not an official municipal monitoring service and not a water-quality certification.
+
+## Dataset and source attribution
+
+- `data.json` contains **33 dated readings** transcribed from the public Balkawa Ward 11, Tubewell TW-01 monitoring log.
+- Primary source: https://nrm.com.np/golbazaar/tubewell/14
+- The source page identifies the monitoring point as Balkawa, Ward 11 and provides ground-to-water depth, raw device reading, and a fixed opening-to-ground offset.
+- All 33 rows are time-series readings from **one well**, not 33 different places or households.
+- These are published secondary measurements, not observations personally collected by the student. See `sources.md` for full provenance and limitations.
 
 ## Features
 
-- Loads the records from `data.json` with the Fetch API.
-- Search, category filtering and sorting.
-- Summary values calculated from the currently visible records with `reduce()`.
+- Loads JSON records using the Fetch API.
+- Search, category filtering and date/depth sorting.
+- Summary values (including average depth) calculated with `reduce()`.
 - Favourite records stored in browser `localStorage`.
 - Optional light/dark theme preference stored in `localStorage`.
-- Official municipal ward-directory context identifies Ward 11 as Balkawa.
-- Validated contribution form; new records are stored locally in the submitting browser.
-- Responsive layout using CSS Grid and Flexbox, with semantic HTML and keyboard focus styles.
+- Validated contribution form; new entries remain local to the submitting browser.
+- Responsive layout using CSS Grid and Flexbox, semantic HTML and keyboard focus styles.
+
+## Measurement interpretation
+
+Ground-to-water depth is measured in metres below ground level. A larger depth means the water surface is farther below the ground at the monitoring point. This measurement alone does not establish water quality, drinking safety, household access, or conditions at every well in Ward 11.
 
 ## Technologies
 
@@ -23,31 +34,28 @@ HTML5, CSS3 and plain JavaScript (ES6+). No frameworks or external JavaScript li
 
 ## Run locally
 
-Because the page uses `fetch()` to load JSON, do not open `index.html` directly with a `file://` URL. Start a local server, for example with the VS Code Live Server extension, then open the local HTTP address it provides.
+Because the page uses `fetch()` to load JSON, do not open `index.html` directly with a `file://` URL. Start a local server, for example with the VS Code Live Server extension.
 
 ## Deploy with GitHub Pages
 
 1. Open this repository's **Settings → Pages**.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select branch `main` and folder `/(root)`, then save.
-4. Wait for the deployment and open: https://aarifk1704.github.io/sdg-local-impact/
+2. Choose **Deploy from a branch**, branch `main`, folder `/(root)`.
+3. Live site: https://aarifk1704.github.io/sdg-local-impact/
 
-## Data integrity — important
+## Assignment integrity
 
-The assignment requires at least 15 genuine local records collected by the student. The current `data.json` is deliberately an empty array. Public reference links and a possible published groundwater dataset are documented separately in `sources.md`; these have not been mislabelled as personal field observations. Add only observations personally checked in Ward 11, with at least five fields including a number and category. Document the source and collection date for every record in `sources.md`. Do not submit invented data as field research.
+If the assignment requires 15 records personally collected by the student, the 33 public readings do not replace that fieldwork. They are authentic published measurements, but the student did not collect them personally. Confirm with the instructor whether a secondary-data source is permitted. Do not describe these as personal field observations.
 
-Submissions made through the website are saved only in the visitor's own browser using `localStorage`; they are not sent to GitHub or shared with other visitors. Transfer verified records into `data.json` yourself before final submission.
+## Evidence still to complete
 
-## Assignment evidence still to complete
-
-- Collect and document 15+ genuine records.
-- Capture your own DevTools screenshots and DNS output in `NETWORK.md`.
-- Run Lighthouse on the deployed site and save the actual report as `lighthouse.png`.
-- Update `AI_LOG.md` with your own code change and truthful reflections.
-- Build a meaningful Git history over at least five different days, as required by the assignment.
+- Capture actual browser DevTools Network screenshots and DNS output in `NETWORK.md`.
+- Run Lighthouse on the deployed website and save the genuine report.
+- Update `AI_LOG.md` with your own code change and truthful reflection.
+- Build a meaningful Git history across at least five different days if the rubric requires it. Do not backdate commits.
 
 ## Links
 
-- SDG 11: https://sdgs.un.org/goals/goal11
+- SDG 6: https://sdgs.un.org/goals/goal6
+- Official Golbazar Ward directory: https://www.golbazarmun.gov.np/list-all-ward/
+- Monitoring data: https://nrm.com.np/golbazaar/tubewell/14
 - Repository: https://github.com/aarifk1704/sdg-local-impact
-- Live site (after Pages deployment): https://aarifk1704.github.io/sdg-local-impact/
