@@ -344,3 +344,31 @@ html[data-theme] .local-save-note{background:var(--paper)!important;border-color
 @media(max-width:760px){.report-copy{position:static}.contribution-steps{grid-template-columns:1fr;max-width:none;margin-top:24px}.report-form{animation:none}}
 @media(max-width:540px){.form-heading h3{font-size:21px}.form-section-label{margin-top:21px}.form-row.two-col{gap:0}.local-save-note{margin-top:18px}}
 @media(prefers-reduced-motion:reduce){.report-form,.contribution-steps>div,.submit-button{animation:none!important;transition:none!important}}
+
+
+/* Unified single-card contribution layout */
+.report-section{padding:76px 0 88px}
+.contribution-wrap{display:flex;justify-content:center;align-items:flex-start}
+.report-form{width:min(100%,820px);margin:0 auto;padding:clamp(24px,4vw,42px);border-radius:22px;background:var(--white);box-shadow:0 22px 65px rgba(24,55,37,.10)}
+.contribution-intro{padding-bottom:22px;margin-bottom:25px;border-bottom:1px solid var(--line)}
+.contribution-intro .section-kicker{display:block;margin-bottom:9px}
+.contribution-intro h2{margin:0 0 9px;color:var(--ink);font:800 clamp(26px,3.5vw,36px)/1.15 Manrope,sans-serif;letter-spacing:-1.3px}
+.contribution-intro>p{max-width:620px;margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+.contribution-intro>p b{color:#c06d4c}
+.contribution-notice{margin-top:17px;padding:12px 15px;border-radius:11px;background:var(--paper);border:1px solid var(--line);color:var(--muted);font-size:11px;line-height:1.65}
+.contribution-notice strong{color:var(--ink)}
+.report-form .form-heading{display:none}
+.report-form .form-section-label:first-of-type{margin-top:0}
+.report-form .two-col{grid-template-columns:repeat(2,minmax(0,1fr))}
+.report-form .form-row{min-width:0}
+.report-form .form-row input,.report-form .form-row select,.report-form .form-row textarea{width:100%;min-width:0}
+.report-form .local-save-note{margin-top:22px}
+html[data-theme] .contribution-intro h2{color:var(--ink)!important}
+html[data-theme] .contribution-notice{background:var(--paper)!important;border-color:var(--line)!important;color:var(--muted)!important}
+html[data-theme] .contribution-notice strong{color:var(--ink)!important}
+@media(max-width:600px){
+ .report-section{padding:48px 0 60px}
+ .report-form{padding:23px 17px;border-radius:16px}
+ .report-form .two-col{grid-template-columns:1fr;gap:0}
+ .contribution-intro h2{font-size:26px}
+}
