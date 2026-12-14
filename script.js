@@ -143,7 +143,7 @@ function clearFilters() {
 
 function showError(field, message) {
   document.querySelector(`#${field}-error`).textContent = message;
-  document.querySelector(`#${field}`).setAttribute("aria-invalid", message ? "true" : "false");
+  document.querySelector(`[name="${field}"]`)?.setAttribute("aria-invalid", message ? "true" : "false");
 }
 
 function validateForm(formData) {
