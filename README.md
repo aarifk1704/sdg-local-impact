@@ -1,6 +1,6 @@
-# Balkawa Ward 11 — Groundwater Watch
+# Golbazar Municipality — Groundwater Watch
 
-A student-built local information site presenting published groundwater-level monitoring readings for Balkawa, Golbazar Municipality, Ward No. 11, Siraha, Madhesh Province, Nepal. The project is framed around **UN SDG 6: Clean Water and Sanitation**.
+A student-built local information site presenting published groundwater-level readings from separately identified monitoring wells across Golbazar Municipality, Siraha, Madhesh Province, Nepal. The project is framed around **UN SDG 6: Clean Water and Sanitation**.
 
 ## Project goal
 
@@ -8,10 +8,10 @@ Make a dated local groundwater monitoring series easier to explore. This is a st
 
 ## Dataset and source attribution
 
-- `data.json` contains **9 distinct monitoring-point records** transcribed from the public Balkawa Ward 11, Tubewell TW-01 monitoring log.
-- Primary source: https://nrm.com.np/golbazaar/tubewell/14
-- The source page identifies the monitoring point as Balkawa, Ward 11 and provides ground-to-water depth, raw device reading, and a fixed opening-to-ground offset.
-- All 9 rows are time-series readings from **one well**, not 9 different monitoring wells across 8 tole/ward combinations.
+- `data.json` contains **9 published readings from 9 separately identified monitoring wells** across Golbazar Municipality.
+- Each record links to its own monitoring-point page in the Groundwater Monitoring System.
+- The readings include ground-to-water depth and the opening-to-ground offset reported by the source system.
+- These are one reading per identified well in this project dataset; they are not nine households and should not be treated as a complete municipal survey.
 - These are published secondary measurements, not observations personally collected by the student. See `sources.md` for full provenance and limitations.
 
 ## Features
@@ -26,7 +26,7 @@ Make a dated local groundwater monitoring series easier to explore. This is a st
 
 ## Measurement interpretation
 
-Ground-to-water depth is measured in metres below ground level. A larger depth means the water surface is farther below the ground at the monitoring point. This measurement alone does not establish water quality, drinking safety, household access, or conditions at every well in Ward 11.
+Ground-to-water depth is measured in metres below ground level. A larger depth means the water surface is farther below the ground at the monitoring point. This measurement alone does not establish water quality, drinking safety, household access, or conditions at every well in Golbazar Municipality.
 
 ## Technologies
 
@@ -44,7 +44,7 @@ Because the page uses `fetch()` to load JSON, do not open `index.html` directly 
 
 ## Assignment integrity
 
-If the assignment requires 15 records personally collected by the student, the 9 distinct public monitoring-point records do not replace that fieldwork. They are authentic published measurements, but the student did not collect them personally. Confirm with the instructor whether a secondary-data source is permitted. Do not describe these as personal field observations.
+If the assignment requires 15 records personally collected by the student, the 9 published monitoring-point records do not replace that fieldwork. They are authentic published measurements, but the student did not collect them personally. Confirm with the instructor whether a secondary-data source is permitted. Do not describe these as personal field observations.
 
 ## Evidence still to complete
 
@@ -64,7 +64,7 @@ If the assignment requires 15 records personally collected by the student, the 9
 ## Additional user-friendly features
 
 - **Eight colour themes:** Light, Dark, Ocean, Forest, Sunset, Lavender, Rose and High contrast. The selected theme is remembered in this browser.
-- **Interactive pie chart:** the chart compares the 9 distinct monitoring points by depth range and updates when search or filters change.
+- **Interactive pie chart:** the chart compares the 9 published readings by depth range and updates when search or filters change.
 - **FAQ chatbot:** a small rule-based assistant explains the measurement, data source, chart, themes and official contact details. It is not a generative-AI service or a live agent.
 - **Public municipal contacts:** Ward 11 office phone +977 9852837013 and golbazarmun11@gmail.com; municipal office +977 9852837117 and info@golbazarmun.gov.np. These are official public municipal contacts, not a dedicated helpdesk for this student website.
 
