@@ -62,3 +62,12 @@ I should be able to explain `fetch()`, JSON, `map()`, `filter()`, `reduce()`, DO
 ## Verification still required
 
 The source files were reviewed for element IDs, theme options, chart hooks, and chatbot hooks. I have not run a real browser automation, cross-device test, or Lighthouse audit in this editing environment. The student must test the deployed site and record actual results rather than claiming unperformed tests.
+
+
+## Correction after user testing
+
+The previous version mistakenly displayed 33 dated readings from only one well as though they were a broad local dataset. Replaced that file with nine independently identified Golbazar monitoring wells, each linked to its own published source page. Updated cards to show the correct ward for each point, not a hard-coded Ward 11.
+
+Also added cache-busting query strings to the CSS and JavaScript references, made the theme selector more visible, and added explicit chart/theme CSS overrides. The website now includes eight palette options and a depth-distribution pie chart for the visible records.
+
+**Current limitation:** nine verified distinct monitoring points are included, not 15. The official directory lists additional points, but their measurement values were not included without source verification. The user should not present this as 15 distinct wells or as personal fieldwork.
