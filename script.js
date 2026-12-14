@@ -1,4 +1,4 @@
-const DATA_URL = "data.json?v=4";
+const DATA_URL = "data.json?v=5";
 const STORAGE_KEYS = { favourites: "golbazarWard11Favourites", submissions: "golbazarWard11Submissions", theme: "golbazarWard11Theme" };
 const CATEGORY_LABELS = { groundwater: "Groundwater monitoring" };
 
@@ -35,10 +35,19 @@ function readStorage(key, fallback) {
 function saveStorage(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
+    return true;
   } catch (error) {
     console.error("Could not save browser data:", error);
     elements.status.textContent = "Your browser could not save changes. Check storage settings.";
+    return false;
   }
+}
+
+function getLocalDateString(date = new Date()) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
 }
 
 async function loadRecords() {
@@ -80,7 +89,10 @@ function getVisibleRecords() {
 function renderCard(record) {
   const isSaved = favourites.includes(record.id);
   const depth = Number(record.depth_m ?? record.score);
-  const sourceLabel = record.verifiedBySubmitter === false ? "Published monitoring data" : "Community submission";
+  const sourceLabel = record.verifiedBySubmitter === false ? "Published source" : "Local-only entry";
+  const sourceLink = typeof record.sourceUrl === "string" && /^https:\/\/nrm\.com\.np\//i.test(record.sourceUrl)
+    ? `<a class="source-link" href="${escapeHTML(record.sourceUrl)}" target="_blank" rel="noopener noreferrer">View source ↗</a>`
+    : `<span class="source-link source-link-muted">Not published</span>`;
   return `
     <article class="record-card">
       <div class="card-top">
@@ -91,7 +103,7 @@ function renderCard(record) {
       <span class="card-area">⌖ ${escapeHTML(record.area)} · Ward ${escapeHTML(record.ward ?? "—")}</span>
       <p class="card-details">${escapeHTML(record.details)}</p>
       <div class="water-depth"><strong>${Number.isFinite(depth) ? depth.toFixed(2) : "—"} m</strong><span>Ground to water</span></div>
-      <div class="card-footer"><span>Measured: ${formatDate(record.date)}</span><span class="score">${sourceLabel}</span></div>
+      <div class="card-footer"><span>Measured: ${formatDate(record.date)}</span><span class="score">${sourceLabel}</span>${sourceLink}</div>
     </article>`;
 }
 
@@ -108,7 +120,7 @@ function formatDate(value) {
 }
 
 function renderSummary(visibleRecords) {
-  const uniqueAreas = new Set(visibleRecords.map(record => `${String(record.area).toLowerCase()}|${record.ward}`));
+  const uniqueAreas = new Set(visibleRecords.map(record => `${String(record.name).trim().toLowerCase()}|${record.ward}`));
   const depths = visibleRecords.map(record => Number(record.depth_m ?? record.score)).filter(Number.isFinite);
   const average = depths.length ? (depths.reduce((total, depth) => total + depth, 0) / depths.length).toFixed(2) : "—";
   document.querySelector("#total-records").textContent = visibleRecords.length;
@@ -158,7 +170,7 @@ function validateForm(formData) {
     ward: Number.isInteger(Number(values.ward)) && Number(values.ward) >= 1 && Number(values.ward) <= 14 ? "" : "Choose a valid ward number.",
     category: values.category ? "" : "Choose a record type.",
     score: Number.isFinite(depth) && depth >= 0 && depth <= 100 ? "" : "Enter a depth between 0 and 100 metres.",
-    date: values.date && values.date <= new Date().toISOString().slice(0, 10) ? "" : "Choose today or an earlier date.",
+    date: /^\\d{4}-\\d{2}-\\d{2}$/.test(values.date) && !Number.isNaN(new Date(`${values.date}T00:00:00`).getTime()) && values.date <= getLocalDateString() ? "" : "Choose a valid date today or earlier.",
     details: values.details.trim().length >= 10 ? "" : "Add at least 10 characters about the measurement.",
     source: values.source.trim().length >= 3 ? "" : "Describe the source of this measurement."
   };
@@ -176,7 +188,7 @@ function handleFormSubmit(event) {
   const values = Object.fromEntries(formData.entries());
   const depth = Number(values.score);
   const newRecord = {
-    id: `local-${Date.now()}`,
+    id: `local-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
     name: values.name.trim(),
     area: values.area.trim(),
     ward: Number(values.ward),
@@ -188,11 +200,14 @@ function handleFormSubmit(event) {
     source: values.source.trim(),
     verifiedBySubmitter: true
   };
-  submissions = [...submissions, newRecord];
+  const nextSubmissions = [...submissions, newRecord];
+  const saved = saveStorage(STORAGE_KEYS.submissions, nextSubmissions);
+  submissions = nextSubmissions;
   records = [...records, newRecord];
-  saveStorage(STORAGE_KEYS.submissions, submissions);
   elements.form.reset();
-  elements.feedback.textContent = "Measurement added on this device only. Verify it and document its source before including it in the shared dataset.";
+  elements.feedback.textContent = saved
+    ? "Measurement added on this device only. Verify it and document its source before including it in the shared dataset."
+    : "This entry is visible for this session, but your browser could not save it. It may disappear when you reload.";
   clearFilters();
   document.querySelector("#explore").scrollIntoView({ behavior: "smooth" });
 }
@@ -310,7 +325,7 @@ function setupContributionForm() {
   const details = document.querySelector("#record-details");
   const counter = document.querySelector("#details-count");
   const date = document.querySelector("#checked-date");
-  if (date) date.max = new Date().toISOString().slice(0, 10);
+  if (date) date.max = getLocalDateString();
   if (details && counter) {
     const updateCount = () => {
       counter.textContent = `${details.value.length} / 300`;
