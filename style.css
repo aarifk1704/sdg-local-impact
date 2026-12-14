@@ -22,3 +22,8 @@ html[data-theme="dark"] .theme-toggle{background:#26382e;border-color:#49614f;co
 html[data-theme="dark"] .form-heading,html[data-theme="dark"] .source-note{border-color:#34483d;color:#b4c7b9}
 html[data-theme="dark"] .source-note a,html[data-theme="dark"] .ward-fact a{color:#bfe5a1}
 @media(max-width:640px){.nav-actions{gap:7px}.theme-toggle{padding:8px 9px}.theme-toggle span{display:none}.ward-fact{align-items:flex-start;padding:16px;gap:12px}.fact-mark{flex-basis:44px;height:44px;font-size:20px}.ward-fact strong{font-size:14px}}
+
+
+/* Groundwater measurement card details */
+.water-depth{display:flex;align-items:baseline;gap:9px;margin:14px 0 8px;padding:12px 14px;background:#edf4eb;border-radius:10px;color:#254b38}.water-depth strong{font:800 25px Manrope,sans-serif;letter-spacing:-1px}.water-depth span{font-size:10px;font-weight:700;color:#64786b}
+html[data-theme="dark"] .water-depth{background:#243b2d;color:#d8efcf}html[data-theme="dark"] .water-depth span{color:#b7cbb8}
