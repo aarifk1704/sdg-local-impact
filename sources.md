@@ -44,3 +44,14 @@ No readings, dates, sites, or water-quality results have been invented. The cont
 ## Dataset inventory
 
 There are 33 dated readings in `data.json`, all from Balkawa monitoring point TW-01. Each record includes a stable ID, location, ward, category, date, depth, raw reading, fixed offset, explanatory note, and source URL.
+
+
+## Official local contact details displayed on the website
+
+These contacts are reproduced from Golbazar Municipality's public website. They are municipal office contacts, not a helpdesk operated by this student website.
+
+- **Ward No. 11 office:** +977 9852837013; golbazarmun11@gmail.com. Source: municipality elected officials listing: https://golbazarmun.gov.np/en/elected-officials
+- **Golbazar Municipality office:** +977 9852837117; info@golbazarmun.gov.np. Source: official municipal contact page: https://www.golbazarmun.gov.np/contact-us/
+- Accessed: 14 December 2026.
+
+The built-in chatbot is a local rule-based FAQ helper. It does not contact municipal staff, receive live support requests, or use an external AI service.
