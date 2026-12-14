@@ -1,4 +1,4 @@
-const DATA_URL = "data.json?v=3";
+const DATA_URL = "data.json?v=4";
 const STORAGE_KEYS = { favourites: "golbazarWard11Favourites", submissions: "golbazarWard11Submissions", theme: "golbazarWard11Theme" };
 const CATEGORY_LABELS = { groundwater: "Groundwater monitoring" };
 
@@ -155,6 +155,7 @@ function validateForm(formData) {
   const checks = {
     name: values.name.trim() ? "" : "Enter a monitoring point or location name.",
     area: values.area.trim() ? "" : "Enter the tole or area.",
+    ward: Number.isInteger(Number(values.ward)) && Number(values.ward) >= 1 && Number(values.ward) <= 14 ? "" : "Choose a valid ward number.",
     category: values.category ? "" : "Choose a record type.",
     score: Number.isFinite(depth) && depth >= 0 && depth <= 100 ? "" : "Enter a depth between 0 and 100 metres.",
     date: values.date && values.date <= new Date().toISOString().slice(0, 10) ? "" : "Choose today or an earlier date.",
@@ -178,7 +179,7 @@ function handleFormSubmit(event) {
     id: `local-${Date.now()}`,
     name: values.name.trim(),
     area: values.area.trim(),
-    ward: 11,
+    ward: Number(values.ward),
     category: values.category,
     score: depth,
     depth_m: depth,
@@ -269,7 +270,7 @@ function setupChatbot() {
     const q = question.toLowerCase();
     if (q.includes("depth") || q.includes("metre") || q.includes("meter")) return "Ground-to-water depth is the distance from the ground surface to the water level inside the monitored well. A larger number means the water surface is deeper below ground at that monitoring point.";
     if (q.includes("safe") || q.includes("drink") || q.includes("quality")) return "This dataset measures water level only. It does not test bacteria, chemicals, or drinking-water quality. Do not use these readings to decide whether water is safe to drink; use a certified water-quality test.";
-    if (q.includes("source") || q.includes("data") || q.includes("record")) return "The readings are transcribed from the publicly available Groundwater Monitoring System page for Balkawa TW-01. They are secondary published measurements, not measurements collected by this website or its student author.";
+    if (q.includes("source") || q.includes("data") || q.includes("record") || q.includes("location") || q.includes("well")) return "The dataset contains nine separately identified monitoring wells across Golbazar Municipality, including Balkawa, Jaruwa, Choharwa, Nipane Magartol, Janta School, Danda Tol, Kashipur and Salhes Temple. Each record includes its own monitoring-point source link. These are secondary published measurements, not measurements collected by this website or its student author.";
     if (q.includes("theme") || q.includes("colour") || q.includes("color")) return "Use the Theme selector in the top navigation. There are eight choices: Light, Dark, Ocean, Forest, Sunset, Lavender, Rose and High contrast. Your choice is saved on this device.";
     if (q.includes("chart") || q.includes("pie")) return "The pie chart groups the visible readings into five depth bands. Search and filters update the chart so it always matches the records currently displayed.";
     if (q.includes("contact") || q.includes("phone") || q.includes("email") || q.includes("support")) return "For official local enquiries, contact Golbazar Ward 11 at +977 9852837013 or golbazarmun11@gmail.com. The municipality office lists +977 9852837117 and info@golbazarmun.gov.np. These are municipal contacts, not a website helpdesk.";
