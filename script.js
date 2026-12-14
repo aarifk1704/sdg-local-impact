@@ -1,6 +1,6 @@
 const DATA_URL = "data.json";
 const STORAGE_KEYS = { favourites: "golbazarWard11Favourites", submissions: "golbazarWard11Submissions", theme: "golbazarWard11Theme" };
-const CATEGORY_LABELS = { waste: "Waste collection", litter: "Litter / dumping", "public-bin": "Public bins", drainage: "Drainage / sanitation", other: "Other" };
+const CATEGORY_LABELS = { groundwater: "Groundwater monitoring" };
 
 const elements = {
   container: document.querySelector("#records-container"),
@@ -46,11 +46,11 @@ async function loadRecords() {
     const data = await response.json();
     if (!Array.isArray(data)) throw new Error("data.json must contain an array.");
     records = [...data, ...submissions];
-    elements.status.textContent = "Local dataset loaded. Add verified field observations to build the ward snapshot.";
+    elements.status.textContent = `Loaded ${data.length} published monitoring readings for Balkawa TW-01. Personal browser submissions are shown separately on this device.`;
   } catch (error) {
     console.error("Unable to load data.json:", error);
     records = [...submissions];
-    elements.status.textContent = "The local data file could not be loaded. Check data.json and use Live Server or GitHub Pages.";
+    elements.status.textContent = "The groundwater dataset could not be loaded. Check data.json and use Live Server or GitHub Pages.";
   }
   elements.container.setAttribute("aria-busy", "false");
   render();
@@ -61,15 +61,15 @@ function getVisibleRecords() {
   const category = elements.category.value;
   const savedOnly = elements.favouritesOnly.checked;
   const filtered = records.filter(record => {
-    const searchable = [record.name, record.area, record.details, record.category].join(" ").toLowerCase();
+    const searchable = [record.name, record.area, record.details, record.category, record.date].join(" ").toLowerCase();
     return searchable.includes(searchTerm)
       && (category === "all" || record.category === category)
       && (!savedOnly || favourites.includes(record.id));
   });
   const sortMode = elements.sort.value;
   return filtered.sort((a, b) => {
-    if (sortMode === "score-high") return Number(b.score) - Number(a.score);
-    if (sortMode === "score-low") return Number(a.score) - Number(b.score);
+    if (sortMode === "depth-high") return Number(b.depth_m ?? b.score) - Number(a.depth_m ?? a.score);
+    if (sortMode === "depth-low") return Number(a.depth_m ?? a.score) - Number(b.depth_m ?? b.score);
     if (sortMode === "name") return a.name.localeCompare(b.name);
     return new Date(b.date) - new Date(a.date);
   });
@@ -77,17 +77,19 @@ function getVisibleRecords() {
 
 function renderCard(record) {
   const isSaved = favourites.includes(record.id);
-  const score = Number(record.score);
+  const depth = Number(record.depth_m ?? record.score);
+  const sourceLabel = record.verifiedBySubmitter === false ? "Published monitoring data" : "Community submission";
   return `
     <article class="record-card">
       <div class="card-top">
-        <span class="category-tag">${CATEGORY_LABELS[record.category] || "Other"}</span>
+        <span class="category-tag">${CATEGORY_LABELS[record.category] || "Groundwater"}</span>
         <button class="save-button" type="button" data-action="favourite" data-id="${escapeHTML(record.id)}" aria-label="${isSaved ? "Remove from" : "Add to"} favourites" aria-pressed="${isSaved}">${isSaved ? "♥" : "♡"}</button>
       </div>
       <h3>${escapeHTML(record.name)}</h3>
       <span class="card-area">⌖ ${escapeHTML(record.area)} · Ward 11</span>
       <p class="card-details">${escapeHTML(record.details)}</p>
-      <div class="card-footer"><span>Checked: ${formatDate(record.date)}</span><span class="score">Cleanliness: ${Number.isFinite(score) ? score + "/5" : "Not rated"}</span></div>
+      <div class="water-depth"><strong>${Number.isFinite(depth) ? depth.toFixed(2) : "—"} m</strong><span>Ground to water</span></div>
+      <div class="card-footer"><span>Measured: ${formatDate(record.date)}</span><span class="score">${sourceLabel}</span></div>
     </article>`;
 }
 
@@ -104,11 +106,9 @@ function formatDate(value) {
 }
 
 function renderSummary(visibleRecords) {
-  const areas = visibleRecords.map(record => record.area.toLowerCase());
-  const uniqueAreas = new Set(areas);
-  const rated = visibleRecords.filter(record => Number.isFinite(Number(record.score)) && record.score !== "");
-  const scoreTotal = rated.reduce((total, record) => total + Number(record.score), 0);
-  const average = rated.length ? (scoreTotal / rated.length).toFixed(1) : "—";
+  const uniqueAreas = new Set(visibleRecords.map(record => String(record.area).toLowerCase()));
+  const depths = visibleRecords.map(record => Number(record.depth_m ?? record.score)).filter(Number.isFinite);
+  const average = depths.length ? (depths.reduce((total, depth) => total + depth, 0) / depths.length).toFixed(2) : "—";
   document.querySelector("#total-records").textContent = visibleRecords.length;
   document.querySelector("#area-count").textContent = uniqueAreas.size;
   document.querySelector("#average-score").textContent = average;
@@ -120,7 +120,7 @@ function render() {
   elements.container.innerHTML = visibleRecords.map(renderCard).join("");
   elements.empty.hidden = visibleRecords.length !== 0;
   elements.resultCount.textContent = `${visibleRecords.length} RECORD${visibleRecords.length === 1 ? "" : "S"}`;
-  elements.resultDescription.textContent = `Showing ${visibleRecords.length} of ${records.length} observations`;
+  elements.resultDescription.textContent = `Showing ${visibleRecords.length} of ${records.length} monitoring readings`;
   renderSummary(visibleRecords);
 }
 
@@ -148,14 +148,15 @@ function showError(field, message) {
 
 function validateForm(formData) {
   const values = Object.fromEntries(formData.entries());
+  const depth = Number(values.score);
   const checks = {
-    name: values.name.trim() ? "" : "Enter a place or location name.",
+    name: values.name.trim() ? "" : "Enter a monitoring point or location name.",
     area: values.area.trim() ? "" : "Enter the tole or area.",
-    category: values.category ? "" : "Choose a category.",
-    score: /^[1-5]$/.test(values.score) ? "" : "Choose a score from 1 to 5.",
+    category: values.category ? "" : "Choose a record type.",
+    score: Number.isFinite(depth) && depth >= 0 && depth <= 100 ? "" : "Enter a depth between 0 and 100 metres.",
     date: values.date && values.date <= new Date().toISOString().slice(0, 10) ? "" : "Choose today or an earlier date.",
-    details: values.details.trim().length >= 10 ? "" : "Add at least 10 characters about what you observed.",
-    source: values.source ? "" : "Tell us how you verified this."
+    details: values.details.trim().length >= 10 ? "" : "Add at least 10 characters about the measurement.",
+    source: values.source.trim().length >= 3 ? "" : "Describe the source of this measurement."
   };
   Object.entries(checks).forEach(([field, message]) => showError(field, message));
   return Object.values(checks).every(message => !message);
@@ -169,29 +170,47 @@ function handleFormSubmit(event) {
     return;
   }
   const values = Object.fromEntries(formData.entries());
+  const depth = Number(values.score);
   const newRecord = {
     id: `local-${Date.now()}`,
     name: values.name.trim(),
     area: values.area.trim(),
     ward: 11,
     category: values.category,
-    score: Number(values.score),
+    score: depth,
+    depth_m: depth,
     date: values.date,
     details: values.details.trim(),
-    source: values.source,
+    source: values.source.trim(),
     verifiedBySubmitter: true
   };
   submissions = [...submissions, newRecord];
   records = [...records, newRecord];
   saveStorage(STORAGE_KEYS.submissions, submissions);
   elements.form.reset();
-  elements.feedback.textContent = "Observation added on this device. Remember to record its source in sources.md before submission.";
+  elements.feedback.textContent = "Measurement added on this device only. Verify it and document its source before including it in the shared dataset.";
   clearFilters();
   document.querySelector("#explore").scrollIntoView({ behavior: "smooth" });
 }
 
-function setupTheme() {\n  const toggle = document.querySelector("#theme-toggle");\n  const savedTheme = readStorage(STORAGE_KEYS.theme, "light");\n  document.documentElement.dataset.theme = savedTheme;\n  toggle.setAttribute("aria-pressed", String(savedTheme === "dark"));\n  toggle.innerHTML = savedTheme === "dark" ? "☀ <span>Theme</span>" : "☾ <span>Theme</span>";\n  toggle.addEventListener("click", () => {\n    const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";\n    document.documentElement.dataset.theme = nextTheme;\n    toggle.setAttribute("aria-pressed", String(nextTheme === "dark"));\n    toggle.innerHTML = nextTheme === "dark" ? "☀ <span>Theme</span>" : "☾ <span>Theme</span>";\n    saveStorage(STORAGE_KEYS.theme, nextTheme);\n  });\n}\n\nfunction initialise() {
-  setupTheme();\n  elements.search.addEventListener("input", render);
+function setupTheme() {
+  const toggle = document.querySelector("#theme-toggle");
+  const savedTheme = readStorage(STORAGE_KEYS.theme, "light");
+  document.documentElement.dataset.theme = savedTheme;
+  toggle.setAttribute("aria-pressed", String(savedTheme === "dark"));
+  toggle.innerHTML = savedTheme === "dark" ? "☀ <span>Theme</span>" : "☾ <span>Theme</span>";
+  toggle.addEventListener("click", () => {
+    const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = nextTheme;
+    toggle.setAttribute("aria-pressed", String(nextTheme === "dark"));
+    toggle.innerHTML = nextTheme === "dark" ? "☀ <span>Theme</span>" : "☾ <span>Theme</span>";
+    saveStorage(STORAGE_KEYS.theme, nextTheme);
+  });
+}
+
+function initialise() {
+  setupTheme();
+  elements.search.addEventListener("input", render);
   elements.category.addEventListener("change", render);
   elements.sort.addEventListener("change", render);
   elements.favouritesOnly.addEventListener("change", render);
