@@ -1,65 +1,46 @@
-# Sources and field research log
+# Sources and data provenance
 
-**Study area:** Golbazar Municipality, Ward No. 11, Siraha, Madhesh Province, Nepal  
-**Topic:** Waste management, sanitation and public cleanliness (SDG 11)
+**Study area:** Balkawa, Golbazar Municipality, Ward No. 11, Siraha, Madhesh Province, Nepal  
+**Topic:** Groundwater-level monitoring (UN Sustainable Development Goal 6 — Clean Water and Sanitation)
 
-The assignment requires at least 15 real records collected by the student. This file is a source-log template; no field observations have been claimed or fabricated by the project author.
+## Primary dataset used
 
-## Record-by-record source log
+**Groundwater Monitoring System — Golbazaar & Karjanha Municipalities, Siraha; Balkawa Ward 11, Tubewell TW-01.**
 
-Complete one row for every observation in `data.json`. Do not publish private phone numbers or personal details.
+- Source page: https://nrm.com.np/golbazaar/tubewell/14
+- Monitoring page identifies the point as Balkawa, Ward 11, Tubewell 01.
+- The public page describes a monitoring programme in Golbazar and Karjanha implemented by CSDS for Welthungerhilfe and SABAL Nepal.
+- The page publishes a dated log of groundwater depth readings. The 33 records in `data.json` are transcribed from the visible log entries dated 2025-04-09 through 2026-08-16.
+- Fields transcribed: recorded date, ground-to-water depth (m), raw device reading (m), and fixed opening-to-ground offset (0.22 m).
+- Accessed: 14 December 2026.
+- Data type: **published secondary monitoring data**, not measurements personally taken by the student.
+- Scope limitation: all 33 rows refer to the same monitoring point (TW-01). They are repeated measurements over time, not 33 different locations, households, or independent wells.
 
-| Record ID | Place / tole | Collection method | Source description (no private details) | Date collected | Evidence / notes |
-|---|---|---|---|---|---|
-| 01 | To be collected | Personal visit / interview / municipal info | To be completed | YYYY-MM-DD | To be completed |
-| 02 | To be collected | Personal visit / interview / municipal info | To be completed | YYYY-MM-DD | To be completed |
-| 03 | To be collected | Personal visit / interview / municipal info | To be completed | YYYY-MM-DD | To be completed |
-| 04 | To be collected | Personal visit / interview / municipal info | To be completed | YYYY-MM-DD | To be completed |
-| 05 | To be collected | Personal visit / interview / municipal info | To be completed | YYYY-MM-DD | To be completed |
-| 06 | To be collected | Personal visit / interview / municipal info | To be completed | YYYY-MM-DD | To be completed |
-| 07 | To be collected | Personal visit / interview / municipal info | To be completed | YYYY-MM-DD | To be completed |
-| 08 | To be collected | Personal visit / interview / municipal info | To be completed | YYYY-MM-DD | To be completed |
-| 09 | To be collected | Personal visit / interview / municipal info | To be completed | YYYY-MM-DD | To be completed |
-| 10 | To be collected | Personal visit / interview / municipal info | To be completed | YYYY-MM-DD | To be completed |
-| 11 | To be collected | Personal visit / interview / municipal info | To be completed | YYYY-MM-DD | To be completed |
-| 12 | To be collected | Personal visit / interview / municipal info | To be completed | YYYY-MM-DD | To be completed |
-| 13 | To be collected | Personal visit / interview / municipal info | To be completed | YYYY-MM-DD | To be completed |
-| 14 | To be collected | Personal visit / interview / municipal info | To be completed | YYYY-MM-DD | To be completed |
-| 15 | To be collected | Personal visit / interview / municipal info | To be completed | YYYY-MM-DD | To be completed |
+## How to interpret the measurements
 
-## Collection checklist
+“Ground to water” is the reported depth in metres below ground level. A larger number means the measured water surface is farther below the ground at that monitoring point; it does not by itself establish water quality, potability, household access, or water availability. The raw device reading and fixed opening offset are retained separately in the JSON for transparency. Do not treat these as a water-quality test.
 
-- Visit different locations in Ward 11 and record what you actually observe.
-- Ask residents about collection schedules only with their permission.
-- Note the exact date and method used to verify each record.
-- Use the same cleanliness scoring scale consistently: 1 (very poor) to 5 (very good).
-- Keep a private field notebook or permitted photographs as evidence.
-- Do not identify interviewees or publish private contact details.
+The public page describes seasonal fluctuation in this shallow aquifer. The website presents the source's measured values and dates without claiming that this single monitoring point represents all of Ward 11.
 
-## Background reference
+## Official administrative reference
 
-- United Nations, Sustainable Development Goal 11: https://sdgs.un.org/goals/goal11
+**Golbazar Municipality — Ward directory**
 
+- URL: https://www.golbazarmun.gov.np/list-all-ward/
+- Use: Confirms Ward No. 11 is named Balkawa.
+- Accessed: 14 December 2026.
 
-## Public reference sources checked during project development
+## United Nations SDG reference
 
-These sources provide background context. They are **not** counted as the student's 15 required field observations, and they are not inserted into the field-observation dataset.
+- United Nations, Goal 6 — Clean Water and Sanitation: https://sdgs.un.org/goals/goal6
+- Use: Explains the global goal context; it is not a source of local measurements.
 
-1. **Golbazar Municipality — Ward directory.** The official municipal directory lists Ward No. 11 as Balkawa.  
-   URL: https://www.golbazarmun.gov.np/list-all-ward/  
-   Accessed: 14 December 2026.  
-   Use: Confirmed the local administrative name shown on the website.
+## Data integrity and assignment note
 
-2. **Nepal Next — Golbazar public record (census data attributed to the National Statistics Office, NPHC 2021).** The ward table lists Ward 11 population as 6,098. This is a secondary presentation of census data, not a fresh count.  
-   URL: https://www.nepalnext.com/sajha/siraha-golbazar?tab=overview  
-   Accessed: 14 December 2026.  
-   Use: Possible background context only; not a cleanliness observation.
+The records in `data.json` are genuine, publicly published measurements from the cited monitoring page, with source attribution. They were transcribed for this student project; the student did not personally visit the well or operate the monitoring equipment. If the assignment specifically requires 15 records personally collected by the student, this public dataset does **not** satisfy that separate fieldwork requirement. Ask the instructor whether a cited secondary dataset is acceptable, or collect the required primary observations independently.
 
-3. **Groundwater Monitoring System — Golbazaar and Karjanha, Siraha.** A public monitoring page identifies a monitoring well at Balkawa, Ward 11, and displays a dated water-level log.  
-   URL: https://nrm.com.np/golbazaar/tubewell/14  
-   Accessed: 14 December 2026.  
-   Use: A possible alternative dataset if the project topic is changed to groundwater / SDG 6. These sensor readings are source-published measurements, not observations personally made by the student. Do not mix them into the current waste-management dataset without changing the project scope and explaining the source clearly.
+No readings, dates, sites, or water-quality results have been invented. The contribution form saves new entries only in the visitor's own browser and does not publish them to the shared dataset.
 
-## Research integrity note
+## Dataset inventory
 
-Online sources can support background facts, but they do not replace the assignment's requirement that the student personally collect at least 15 local records. The current `data.json` therefore remains empty until genuine field observations are added, unless the instructor explicitly approves a secondary-data project.
+There are 33 dated readings in `data.json`, all from Balkawa monitoring point TW-01. Each record includes a stable ID, location, ward, category, date, depth, raw reading, fixed offset, explanatory note, and source URL.
