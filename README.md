@@ -8,10 +8,10 @@ Make a dated local groundwater monitoring series easier to explore. This is a st
 
 ## Dataset and source attribution
 
-- `data.json` contains **33 dated readings** transcribed from the public Balkawa Ward 11, Tubewell TW-01 monitoring log.
+- `data.json` contains **9 distinct monitoring-point records** transcribed from the public Balkawa Ward 11, Tubewell TW-01 monitoring log.
 - Primary source: https://nrm.com.np/golbazaar/tubewell/14
 - The source page identifies the monitoring point as Balkawa, Ward 11 and provides ground-to-water depth, raw device reading, and a fixed opening-to-ground offset.
-- All 33 rows are time-series readings from **one well**, not 33 different places or households.
+- All 9 rows are time-series readings from **one well**, not 33 different places or households.
 - These are published secondary measurements, not observations personally collected by the student. See `sources.md` for full provenance and limitations.
 
 ## Features
@@ -20,7 +20,7 @@ Make a dated local groundwater monitoring series easier to explore. This is a st
 - Search, category filtering and date/depth sorting.
 - Summary values (including average depth) calculated with `reduce()`.
 - Favourite records stored in browser `localStorage`.
-- Optional light/dark theme preference stored in `localStorage`.
+- Eight selectable colour themes stored in `localStorage`.
 - Validated contribution form; new entries remain local to the submitting browser.
 - Responsive layout using CSS Grid and Flexbox, semantic HTML and keyboard focus styles.
 
@@ -44,7 +44,7 @@ Because the page uses `fetch()` to load JSON, do not open `index.html` directly 
 
 ## Assignment integrity
 
-If the assignment requires 15 records personally collected by the student, the 33 public readings do not replace that fieldwork. They are authentic published measurements, but the student did not collect them personally. Confirm with the instructor whether a secondary-data source is permitted. Do not describe these as personal field observations.
+If the assignment requires 15 records personally collected by the student, the 9 distinct public monitoring-point records do not replace that fieldwork. They are authentic published measurements, but the student did not collect them personally. Confirm with the instructor whether a secondary-data source is permitted. Do not describe these as personal field observations.
 
 ## Evidence still to complete
 
@@ -64,7 +64,7 @@ If the assignment requires 15 records personally collected by the student, the 3
 ## Additional user-friendly features
 
 - **Eight colour themes:** Light, Dark, Ocean, Forest, Sunset, Lavender, Rose and High contrast. The selected theme is remembered in this browser.
-- **Interactive pie chart:** the chart groups visible groundwater readings into depth ranges and updates when search or filters change.
+- **Interactive pie chart:** the chart compares the 9 distinct monitoring points by depth range and updates when search or filters change.
 - **FAQ chatbot:** a small rule-based assistant explains the measurement, data source, chart, themes and official contact details. It is not a generative-AI service or a live agent.
 - **Public municipal contacts:** Ward 11 office phone +977 9852837013 and golbazarmun11@gmail.com; municipal office +977 9852837117 and info@golbazarmun.gov.np. These are official public municipal contacts, not a dedicated helpdesk for this student website.
 
