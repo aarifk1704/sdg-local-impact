@@ -72,3 +72,25 @@ Complete this section in my own words after I have personally tested the site an
 - How I checked that it worked:
 - One thing I learned:
 - One limitation I would improve with more time:
+
+
+## Interface redesign record
+
+The interface was reorganised into a civic data layout rather than a promotional landing page. The current page uses a compact introduction, a horizontal summary strip, a searchable monitoring table, a horizontal depth comparison chart, methodology notes, a short contribution form and a small FAQ panel.
+
+The table keeps the monitoring point, ward, depth, measurement date and original source link together. The chart is generated from the records currently visible after search and filtering. The eight theme choices remain available and are stored in the browser.
+
+This redesign was implemented with AI assistance. I should inspect the HTML, CSS and JavaScript, understand the changes, and make sure the published page behaves correctly before submitting.
+
+## Responsive and interaction checks
+
+The CSS includes responsive rules for small screens and reduced-motion preferences. The source files were checked for the expected table, chart, form, theme and FAQ element IDs. The deployed page still needs a real browser check at 375px, 768px, 1024px and 1440px. I have not claimed those viewport tests, keyboard tests or Lighthouse results as completed.
+
+After testing, record the actual browser, viewport sizes, issues found and corrections below:
+- Browser and date:
+- 375px:
+- 768px:
+- 1024px:
+- 1440px:
+- Keyboard and form checks:
+- Problems found and fixed:
