@@ -1,4 +1,4 @@
-const DATA_URL = "data.json?v=5";
+const DATA_URL = "data.json?v=6";
 const STORAGE_KEYS = { favourites: "golbazarWard11Favourites", submissions: "golbazarWard11Submissions", theme: "golbazarWard11Theme" };
 const CATEGORY_LABELS = { groundwater: "Groundwater monitoring" };
 
@@ -89,22 +89,18 @@ function getVisibleRecords() {
 function renderCard(record) {
   const isSaved = favourites.includes(record.id);
   const depth = Number(record.depth_m ?? record.score);
-  const sourceLabel = record.verifiedBySubmitter === false ? "Published source" : "Local-only entry";
   const sourceLink = typeof record.sourceUrl === "string" && /^https:\/\/nrm\.com\.np\//i.test(record.sourceUrl)
-    ? `<a class="source-link" href="${escapeHTML(record.sourceUrl)}" target="_blank" rel="noopener noreferrer">View source ↗</a>`
-    : `<span class="source-link source-link-muted">Not published</span>`;
+    ? `<a class="table-source" href="${escapeHTML(record.sourceUrl)}" target="_blank" rel="noopener noreferrer">Open source ↗</a>`
+    : `<span class="table-source missing">Local entry</span>`;
   return `
-    <article class="record-card">
-      <div class="card-top">
-        <span class="category-tag">${CATEGORY_LABELS[record.category] || "Groundwater"}</span>
-        <button class="save-button" type="button" data-action="favourite" data-id="${escapeHTML(record.id)}" aria-label="${isSaved ? "Remove from" : "Add to"} favourites" aria-pressed="${isSaved}">${isSaved ? "♥" : "♡"}</button>
-      </div>
-      <h3>${escapeHTML(record.name)}</h3>
-      <span class="card-area">⌖ ${escapeHTML(record.area)} · Ward ${escapeHTML(record.ward ?? "—")}</span>
-      <p class="card-details">${escapeHTML(record.details)}</p>
-      <div class="water-depth"><strong>${Number.isFinite(depth) ? depth.toFixed(2) : "—"} m</strong><span>Ground to water</span></div>
-      <div class="card-footer"><span>Measured: ${formatDate(record.date)}</span><span class="score">${sourceLabel}</span>${sourceLink}</div>
-    </article>`;
+    <tr>
+      <td><span class="point-name">${escapeHTML(record.name)}</span><span class="point-area">${escapeHTML(record.area)}</span></td>
+      <td>Ward ${escapeHTML(record.ward ?? "—")}</td>
+      <td class="numeric"><span class="depth-value">${Number.isFinite(depth) ? depth.toFixed(2) : "—"} m</span></td>
+      <td>${formatDate(record.date)}</td>
+      <td>${sourceLink}</td>
+      <td class="favourite-cell"><button class="save-button" type="button" data-action="favourite" data-id="${escapeHTML(record.id)}" aria-label="${isSaved ? "Remove from" : "Add to"} saved records" aria-pressed="${isSaved}">${isSaved ? "♥" : "♡"}</button></td>
+    </tr>`;
 }
 
 function escapeHTML(value) {
@@ -235,41 +231,26 @@ function setupTheme() {
 }
 
 function renderDepthChart(visibleRecords) {
-  const bands = [
-    { label: "Below 4 m", min: -Infinity, max: 4, color: "#4f9d83" },
-    { label: "4–5 m", min: 4, max: 5, color: "#8bbf65" },
-    { label: "5–6 m", min: 5, max: 6, color: "#e4b85c" },
-    { label: "6–7 m", min: 6, max: 7, color: "#df8a55" },
-    { label: "7 m and deeper", min: 7, max: Infinity, color: "#a66c9e" }
-  ];
-  const depths = visibleRecords.map(record => Number(record.depth_m ?? record.score)).filter(Number.isFinite);
-  const counts = bands.map(band => depths.filter(depth => depth >= band.min && depth < band.max).length);
-  const total = counts.reduce((sum, count) => sum + count, 0);
-  const pie = document.querySelector("#depth-pie");
-  const legend = document.querySelector("#chart-legend");
-  document.querySelector("#chart-total").textContent = `${total} reading${total === 1 ? "" : "s"}`;
-  document.querySelector("#pie-center").textContent = String(total);
-  const pieLabel = document.querySelector("#pie-center-label");
-  if (pieLabel) pieLabel.textContent = "monitoring points";
-  if (!total) {
-    pie.style.background = "conic-gradient(#d8dfd9 0deg 360deg)";
-    pie.setAttribute("aria-label", "No measurements available for this selection");
-    legend.innerHTML = '<li class="legend-empty">No readings to chart. Clear filters to see all data.</li>';
+  const chart = document.querySelector("#depth-chart");
+  const validRecords = visibleRecords
+    .map(record => ({ name: record.name, depth: Number(record.depth_m ?? record.score) }))
+    .filter(record => Number.isFinite(record.depth) && record.depth >= 0)
+    .sort((a, b) => b.depth - a.depth);
+  document.querySelector("#chart-total").textContent = `${validRecords.length} reading${validRecords.length === 1 ? "" : "s"}`;
+  chart.setAttribute("aria-label", validRecords.length
+    ? `Horizontal bar chart comparing water depth: ${validRecords.map(record => `${record.name}, ${record.depth.toFixed(2)} metres`).join("; ")}`
+    : "No measurements available for this selection");
+  if (!validRecords.length) {
+    chart.innerHTML = '<p class="chart-empty">No measurements to compare. Reset the filters to show the full dataset.</p>';
     return;
   }
-  let angle = 0;
-  const slices = [];
-  bands.forEach((band, index) => {
-    if (!counts[index]) return;
-    const nextAngle = angle + (counts[index] / total) * 360;
-    slices.push(`${band.color} ${angle.toFixed(2)}deg ${nextAngle.toFixed(2)}deg`);
-    angle = nextAngle;
-  });
-  pie.style.background = `conic-gradient(${slices.join(",")})`;
-  pie.setAttribute("aria-label", bands.map((band, index) => `${band.label}: ${counts[index]} readings`).join("; "));
-  legend.innerHTML = bands.map((band, index) => {
-    const percentage = total ? Math.round((counts[index] / total) * 100) : 0;
-    return `<li><span class="legend-swatch" style="--swatch:${band.color}"></span><span>${band.label}</span><strong>${counts[index]} · ${percentage}%</strong></li>`;
+  chart.innerHTML = validRecords.map(record => {
+    const width = Math.min(100, (record.depth / 35) * 100);
+    return `<div class="depth-row">
+      <span class="depth-label" title="${escapeHTML(record.name)}">${escapeHTML(record.name)}</span>
+      <div class="depth-track" aria-hidden="true"><div class="depth-bar" style="width:${width.toFixed(2)}%"></div></div>
+      <span class="depth-number">${record.depth.toFixed(2)} m</span>
+    </div>`;
   }).join("");
 }
 
@@ -291,7 +272,7 @@ function setupChatbot() {
     if (q.includes("safe") || q.includes("drink") || q.includes("quality")) return "This dataset measures water level only. It does not test bacteria, chemicals, or drinking-water quality. Do not use these readings to decide whether water is safe to drink; use a certified water-quality test.";
     if (q.includes("source") || q.includes("data") || q.includes("record") || q.includes("location") || q.includes("well")) return "The dataset contains nine separately identified monitoring wells across Golbazar Municipality, including Balkawa, Jaruwa, Choharwa, Nipane Magartol, Janta School, Danda Tol, Kashipur and Salhes Temple. Each record includes its own monitoring-point source link. These are secondary published measurements, not measurements collected by this website or its student author.";
     if (q.includes("theme") || q.includes("colour") || q.includes("color")) return "Use the Theme selector in the top navigation. There are eight choices: Light, Dark, Ocean, Forest, Sunset, Lavender, Rose and High contrast. Your choice is saved on this device.";
-    if (q.includes("chart") || q.includes("pie")) return "The pie chart groups the visible readings into five depth bands. Search and filters update the chart so it always matches the records currently displayed.";
+    if (q.includes("chart") || q.includes("bar")) return "The horizontal bar chart compares ground-to-water depth for the currently visible monitoring wells. Longer bars represent greater depth below ground.";
     if (q.includes("contact") || q.includes("phone") || q.includes("email") || q.includes("support")) return "For official local enquiries, contact Golbazar Ward 11 at +977 9852837013 or golbazarmun11@gmail.com. The municipality office lists +977 9852837117 and info@golbazarmun.gov.np. These are municipal contacts, not a website helpdesk.";
     if (q.includes("favourite") || q.includes("save")) return "Select the heart on a record to save it. Use the Saved only filter to see favourites. Saved items are stored in this browser on this device.";
     if (q === "hi" || q === "hello" || q === "hey" || q.startsWith("hello ") || q.startsWith("hey ")) return "Hello! Ask me about water depth, the dataset source, the chart, themes, favourites, or official municipal contacts.";
@@ -350,6 +331,7 @@ function initialise() {
   elements.favouritesOnly.addEventListener("change", render);
   elements.container.addEventListener("click", handleCardClick);
   document.querySelector("#clear-filters").addEventListener("click", clearFilters);
+  document.querySelector("#empty-reset")?.addEventListener("click", clearFilters);
   elements.form.addEventListener("submit", handleFormSubmit);
   loadRecords();
 }
