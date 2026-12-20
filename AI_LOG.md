@@ -94,3 +94,27 @@ After testing, record the actual browser, viewport sizes, issues found and corre
 - 1440px:
 - Keyboard and form checks:
 - Problems found and fixed:
+
+
+## Browser smoke test notes — 20 December 2026
+
+The deployed page was opened in a hosted Chromium browser after the redesign.
+
+Checks completed:
+- The published dataset loaded and displayed nine table rows with individual source links.
+- Searching for “Balkawa” narrowed the register to its single matching record.
+- Sorting by highest depth placed Danda Tol (31.42 m) first.
+- Saving a record changed its saved state.
+- The theme selector and FAQ panel responded to interaction.
+- The main heading, table, chart and contribution form were present.
+- The form was not submitted during testing.
+
+Responsive measurements:
+- 768px: no document-level horizontal overflow observed.
+- 1024px: no document-level horizontal overflow observed.
+- 1440px: no document-level horizontal overflow observed.
+- 375px: an off-screen visually hidden table-header label caused the document scroll width to exceed the viewport. The label was removed and a page overflow containment rule was added. The 375px check should be repeated after the final stylesheet update before marking this test complete.
+
+The records table is intentionally horizontally scrollable inside its own wrapper on narrow screens. The rest of the page should remain within the viewport.
+
+No Lighthouse score, full accessibility audit, or contribution-form submission test has been claimed.
