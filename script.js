@@ -209,7 +209,7 @@ function handleFormSubmit(event) {
     ? "Measurement added on this device only. Verify it and document its source before including it in the shared dataset."
     : "This entry is visible for this session, but your browser could not save it. It may disappear when you reload.";
   clearFilters();
-  document.querySelector("#explore").scrollIntoView({ behavior: "smooth" });
+  document.querySelector("#records").scrollIntoView({ behavior: "smooth" });
 }
 
 const THEME_NAMES = ["light","dark","ocean","forest","sunset","lavender","rose","high-contrast"];
@@ -276,7 +276,7 @@ function setupChatbot() {
     if (q.includes("contact") || q.includes("phone") || q.includes("email") || q.includes("support")) return "For official local enquiries, contact Golbazar Ward 11 at +977 9852837013 or golbazarmun11@gmail.com. The municipality office lists +977 9852837117 and info@golbazarmun.gov.np. These are municipal contacts, not a website helpdesk.";
     if (q.includes("favourite") || q.includes("save")) return "Select the heart on a record to save it. Use the Saved only filter to see favourites. Saved items are stored in this browser on this device.";
     if (q === "hi" || q === "hello" || q === "hey" || q.startsWith("hello ") || q.startsWith("hey ")) return "Hello! Ask me about water depth, the dataset source, the chart, themes, favourites, or official municipal contacts.";
-    return "I can help with water-depth meaning, drinking-water safety, data sources, the pie chart, themes, favourites and official municipal contacts. Try one of those topics.";
+    return "I can help with water-depth meaning, drinking-water safety, data sources, the bar chart, themes, favourites and official municipal contacts. Try one of those topics.";
   };
   const ask = question => {
     const clean = question.trim().slice(0, 240);
