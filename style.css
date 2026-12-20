@@ -188,3 +188,6 @@ html[data-theme="high-contrast"]{--paper:#fff;--surface:#fff;--ink:#000;--muted:
 }
 @media(min-width:601px) and (max-width:760px){.method-grid,.contribute-grid{grid-template-columns:1fr;gap:18px}.contribute-intro>p:last-child{max-width:600px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* Keep the page itself within the viewport; the records table scrolls in its own frame. */
+html,body{max-width:100%;overflow-x:clip}
