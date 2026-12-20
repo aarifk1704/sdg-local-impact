@@ -1,73 +1,74 @@
-# AI usage log
+# AI usage and learning log
 
-This project used ChatGPT as a coding and learning assistant. I must review, test, understand and personalise every part before submission.
+I used ChatGPT as a coding assistant while developing this assignment. I am responsible for checking the information, testing the website and understanding the code I submit. This log records that assistance rather than claiming that every part was written without help.
 
-## Important prompts and how the answers were used
+## How AI assistance was used
 
-| Prompt / request | How it was used and what must be checked |
-|---|---|
-| Plan a one-page SDG local impact website using HTML, CSS and plain JavaScript. | Used to plan the original project structure and page sections. |
-| Explain loading JSON with `fetch()`, rendering cards, filtering and sorting. | Used to implement the data loading and client-side exploration features. |
-| Explain `map()`, `filter()`, `reduce()`, event delegation and `localStorage`. | Used in the record list, summary calculation and favourites feature. |
-| Improve the visual design and add a theme toggle. | Used to add responsive theme styling and a saved light/dark preference. |
-| Find genuine published information for Golbazar Ward 11. | A public groundwater monitoring log for Balkawa Ward 11, Tubewell TW-01 was located and its dated readings transcribed to `data.json`. The source and limitations are documented in `sources.md`. |
+| Task | Assistance used | What I need to understand or check |
+|---|---|---|
+| Planning the website | Helped organise the pages and features around UN Sustainable Development Goal 6. | Explain why groundwater monitoring is relevant to the goal. |
+| HTML and CSS | Helped create the page structure, responsive layout, form and theme styles. | Identify the main sections, form fields, CSS layout rules and responsive breakpoints. |
+| JavaScript | Helped implement JSON loading, search, filtering, sorting, favourites and form validation. | Explain the event listeners, functions and how the page updates after user actions. |
+| Data display | Helped connect the website to the published monitoring records and show their source links. | Check each value against its linked source and explain the limits of the dataset. |
+| Chart and FAQ | Helped implement a depth-distribution chart and a rule-based FAQ assistant. | Explain how the chart groups values and why the FAQ is not a live AI chatbot. |
+| Debugging and documentation | Helped identify inconsistent descriptions and update project documentation. | Check that the documentation matches the current files and the deployed website. |
 
-## Data provenance and limitations
+## Dataset and limitations
 
-The 33 entries in `data.json` are published monitoring readings from one monitoring point, Balkawa TW-01. They are not 33 different locations, not household surveys, and not measurements personally collected by the student. The source URL and the fields transcribed are documented in `sources.md`.
+The current `data.json` file contains **nine published readings from nine separately identified monitoring wells** in Golbazar Municipality. The readings are secondary data from the Groundwater Monitoring System. They were not personally measured or collected by me. The individual source pages and the data limitations are listed in `sources.md`.
 
-Ground-to-water depth is not a water-quality result and does not prove that water is safe to drink. The project was refocused from SDG 11 waste management to SDG 6 clean water and sanitation so the published dataset and project topic match.
+The dataset is small and does not represent every well or household in the municipality. Ground-to-water depth is not a water-quality test and cannot show whether water is safe to drink.
 
-If the assignment requires 15 records personally collected by the student, this secondary dataset does not satisfy that separate requirement. I must confirm with my instructor or conduct the required primary fieldwork.
+If the assignment requires a minimum number of observations collected personally, I need to ask my teacher whether published secondary data is acceptable or collect the required primary data myself. I must not describe these nine published readings as my own field measurements.
 
-## Work completed with AI assistance
+## Features in the current version
 
-- Built the HTML, CSS and JavaScript static website.
-- Implemented JSON loading, search, filtering, sorting, favourites and a validated contribution form.
-- Added a light/dark theme toggle.
-- Transcribed and attributed 33 published water-level measurements for Balkawa TW-01.
-- Updated project documentation to distinguish published secondary data from personal fieldwork.
+- Loads the published records from `data.json` using the Fetch API.
+- Searches, filters and sorts the displayed records.
+- Calculates summary values using JavaScript array methods, including `reduce()`.
+- Lets visitors save favourite records in their browser using `localStorage`.
+- Provides eight colour themes.
+- Shows a pie chart based on the currently visible depth readings.
+- Includes a contribution form. Entries are saved only in the visitor's browser and are not sent to a server.
+- Includes a rule-based FAQ assistant. It is not connected to an AI service or a live support agent.
 
-## Work I must still do and verify myself
+## My testing checklist
 
-- Open the live website and test it on a phone and laptop.
-- Test search, depth sorting, favourites, theme persistence and invalid/valid form inputs.
-- Capture actual Chrome/Edge DevTools Network screenshots and record real response headers and cache behaviour in `NETWORK.md`.
-- Run `nslookup aarifk1704.github.io` on my computer and paste the actual output into `NETWORK.md`.
-- Run Lighthouse on the deployed website and save the genuine report; do not invent scores.
-- Make at least one code change independently and write what I changed and understood.
-- If required by the rubric, make meaningful commits on at least five separate days without backdating.
+I should complete these checks on the deployed site and record the actual results:
 
-## One limitation / potentially unhelpful AI output
+- [ ] Open the website on a laptop and a mobile phone.
+- [ ] Check that all nine published records load.
+- [ ] Search for a monitoring point and clear the search.
+- [ ] Try each sorting option and the category filter.
+- [ ] Save and remove a favourite, then refresh the page.
+- [ ] Change the theme, then refresh the page.
+- [ ] Submit the contribution form with missing and invalid values.
+- [ ] Check that a valid local contribution is saved only in the current browser.
+- [ ] Try the chart and the FAQ assistant.
+- [ ] Check the browser console for errors.
+- [ ] Capture real Network-panel evidence and run Lighthouse if required by the assignment.
 
-AI-generated code and transcribed public data can contain mistakes. I must compare the JSON values against the source page, test the website in a browser, and be able to explain the code during the viva.
+I have not recorded Lighthouse scores, browser test results or network measurements in this file because those checks must be run in a real browser. I should only add results after I have actually completed them.
 
-## My own code change
+## What I need to be able to explain
 
-To be completed by me after I make and understand an independent change.
+Before submitting, I should practise explaining:
 
-## Viva preparation
+1. What HTML, CSS and JavaScript each do in this project.
+2. How `fetch()` reads the JSON file.
+3. How `filter()` and sorting are used to find records.
+4. How `reduce()` calculates the average depth.
+5. How event listeners respond to clicks and form submissions.
+6. How `localStorage` saves favourites and theme preferences in one browser.
+7. Why this is a static website and why the contribution form does not publish data online.
+8. What ground-to-water depth means and why it is not the same as water quality.
 
-I should be able to explain `fetch()`, JSON, `map()`, `filter()`, `reduce()`, DOM rendering, event delegation, form validation, `localStorage`, responsive CSS, Git commits, groundwater depth units, and the difference between a static site and a server-backed dynamic site.
+## My own contribution and reflection
 
+Complete this section in my own words after I have personally tested the site and made a small change that I understand.
 
-## Additional interface work
-
-- Added eight user-selectable colour themes and saved the preference in browser storage.
-- Added a pie chart that recalculates from the currently visible depth records.
-- Added a rule-based FAQ chatbot. It does not connect to a live agent or an AI API.
-- Added official public contact details for Golbazar Municipality and Ward 11. These are municipal contacts, not support staff for this student website.
-- Added a high-contrast theme, visible keyboard focus, responsive chart/chat layouts and reduced-motion support.
-
-## Verification still required
-
-The source files were reviewed for element IDs, theme options, chart hooks, and chatbot hooks. I have not run a real browser automation, cross-device test, or Lighthouse audit in this editing environment. The student must test the deployed site and record actual results rather than claiming unperformed tests.
-
-
-## Correction after user testing
-
-The previous version mistakenly displayed 33 dated readings from only one well as though they were a broad local dataset. Replaced that file with nine independently identified Golbazar monitoring wells, each linked to its own published source page. Updated cards to show the correct ward for each point, not a hard-coded Ward 11.
-
-Also added cache-busting query strings to the CSS and JavaScript references, made the theme selector more visible, and added explicit chart/theme CSS overrides. The website now includes eight palette options and a depth-distribution pie chart for the visible records.
-
-**Current limitation:** nine verified distinct monitoring points are included, not 15. The official directory lists additional points, but their measurement values were not included without source verification. The user should not present this as 15 distinct wells or as personal fieldwork.
+- A change I made myself:
+- Why I made the change:
+- How I checked that it worked:
+- One thing I learned:
+- One limitation I would improve with more time:
