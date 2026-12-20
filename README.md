@@ -38,7 +38,7 @@ Water depth does not establish water quality, potability, household access or co
 
 ## Technology
 
-HTML5, CSS3 and plain JavaScript. The page loads `data.json` with the Fetch API. Search, filtering, sorting, summary calculations, chart rendering, form validation and browser storage are handled in JavaScript.
+HTML5, CSS3 and plain JavaScript (ES6+). There are no frontend frameworks or third-party libraries: no Bootstrap, Tailwind, jQuery, React or charting library. The horizontal bar chart is rendered with ordinary HTML elements and CSS. The page loads `data.json` with the browser Fetch API. Search, filtering, sorting, summary calculations, chart rendering, form validation and browser storage are handled in the project's own JavaScript.
 
 ## Run locally
 
