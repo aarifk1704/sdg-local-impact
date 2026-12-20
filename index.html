@@ -3,106 +3,130 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A community information project about published groundwater monitoring points across Golbazar Municipality, Siraha, Nepal.">
-  <meta name="theme-color" content="#123b32">
+  <meta name="description" content="Published groundwater-level readings from monitoring wells in Golbazar Municipality, Siraha, Nepal.">
+  <meta name="theme-color" content="#f4f3ee">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Golbazar Groundwater Watch | Local Water Data">
-  <meta property="og:description" content="Explore published groundwater-level readings from monitoring wells across Golbazar Municipality, Siraha, Nepal.">
-  <meta name="twitter:card" content="summary">
-  <title>Golbazar Municipality | Groundwater Watch</title>
-  <link rel="stylesheet" href="style.css?v=5">
-  <script src="script.js?v=5" defer></script>
+  <meta property="og:title" content="Groundwater Monitoring in Golbazar">
+  <meta property="og:description" content="A local groundwater data and research project for Golbazar Municipality, Siraha.">
+  <title>Groundwater Monitoring in Golbazar</title>
+  <link rel="stylesheet" href="style.css?v=6">
+  <script src="script.js?v=6" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <nav class="nav wrap" aria-label="Main navigation">
-      <a class="brand" href="#top" aria-label="Golbazar Municipality Groundwater Watch home"><span class="brand-mark" aria-hidden="true">G</span><span>LOCAL<span class="brand-light"> WATER WATCH</span></span></a>
-      <div class="nav-links"><a href="#explore">Explore</a><a href="#about">About the project</a><a href="#report">Add an observation</a></div>
-      <div class="nav-actions"><label class="theme-picker-label" for="theme-picker">Theme</label><select class="theme-picker" id="theme-picker" aria-label="Choose website colour theme"><option value="light">Light</option><option value="dark">Dark</option><option value="ocean">Ocean</option><option value="forest">Forest</option><option value="sunset">Sunset</option><option value="lavender">Lavender</option><option value="rose">Rose</option><option value="high-contrast">High contrast</option></select><a class="nav-cta" href="#report">Contribute <span aria-hidden="true">↗</span></a></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="wordmark" href="#top" aria-label="Groundwater Monitoring in Golbazar home"><span class="wordmark-symbol" aria-hidden="true">GW</span><span>Golbazar<br><small>Groundwater record</small></span></a>
+    <nav class="primary-nav" aria-label="Main navigation">
+      <a href="#records">Monitoring data</a><a href="#analysis">Depth comparison</a><a href="#method">Methodology</a><a href="#contribute">Contribute</a>
     </nav>
-  </header>
+    <label class="theme-control" for="theme-picker"><span>Appearance</span><select id="theme-picker" aria-label="Choose colour theme"><option value="light">Light</option><option value="dark">Dark</option><option value="ocean">Ocean</option><option value="forest">Forest</option><option value="sunset">Sunset</option><option value="lavender">Lavender</option><option value="rose">Rose</option><option value="high-contrast">High contrast</option></select></label>
+  </div>
+</header>
 
-  <main id="main">
-    <section class="hero" id="top">
-      <div class="hero-grid wrap">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="pulse"></span> STUDENT PROJECT <span class="eyebrow-line"></span> SDG 6</p>
-          <h1>Groundwater<br><span>monitoring</span><br>in Golbazar.</h1>
-          <p class="hero-intro">This project brings together published groundwater-level readings from monitoring wells in Golbazar Municipality, Siraha. Browse the records, compare depths and learn what the measurements can tell us.</p>
-          <div class="hero-actions"><a class="button button-light" href="#explore">Explore local records <span aria-hidden="true">↓</span></a><a class="text-link" href="#about">Why this matters <span aria-hidden="true">↗</span></a></div>
-          <div class="hero-note"><span class="note-icon" aria-hidden="true">◎</span><span>LOCAL FOCUS<br><strong>Golbazar Municipality · Siraha, Nepal</strong></span></div>
+<main id="main">
+  <section class="intro-band" id="top">
+    <div class="page-width intro-inner">
+      <div class="intro-copy">
+        <p class="location-line">SIRAHA DISTRICT · MADHESH PROVINCE · NEPAL</p>
+        <h1>Groundwater Monitoring<br>in Golbazar</h1>
+        <p class="intro-summary">A small public-information project bringing published groundwater-level measurements together in one place. The records below are attributed to the Groundwater Monitoring System.</p>
+        <p class="project-note">Student research project · UN Sustainable Development Goal 6: Clean Water and Sanitation</p>
+      </div>
+      <div class="intro-index" aria-label="Study area details"><span>STUDY AREA</span><strong>Golbazar<br>Municipality</strong><span>DATA TYPE</span><strong>Groundwater level</strong></div>
+    </div>
+  </section>
+
+  <section class="overview page-width" aria-labelledby="overview-title">
+    <div class="section-heading"><div><p class="section-label">CURRENT DATASET</p><h2 id="overview-title">Monitoring overview</h2></div><p class="section-aside">Figures update when the table is filtered.</p></div>
+    <div class="summary-strip">
+      <div><span>Visible readings</span><strong id="total-records">0</strong></div>
+      <div><span>Monitoring wells</span><strong id="area-count">0</strong></div>
+      <div><span>Mean water depth</span><strong><span id="average-score">—</span> <small>m</small></strong></div>
+      <div><span>Saved records</span><strong id="favourite-count">0</strong></div>
+    </div>
+    <p class="data-status" id="data-status" role="status">Loading published monitoring records…</p>
+  </section>
+
+  <section class="records-section" id="records">
+    <div class="page-width">
+      <div class="section-heading records-heading"><div><p class="section-label">OBSERVATION REGISTER</p><h2>Published monitoring records</h2></div><span class="record-count" id="result-count">0 records</span></div>
+      <div class="table-tools">
+        <label class="search-control"><span>Search records</span><input id="search-input" type="search" placeholder="Well, area, ward or date" autocomplete="off"></label>
+        <label class="filter-control"><span>Record type</span><select id="category-filter"><option value="all">All records</option><option value="groundwater">Groundwater measurement</option></select></label>
+        <label class="filter-control"><span>Sort by</span><select id="sort-select"><option value="newest">Date · newest first</option><option value="depth-high">Depth · highest first</option><option value="depth-low">Depth · lowest first</option><option value="name">Monitoring point · A–Z</option></select></label>
+        <label class="saved-control"><input id="favourites-only" type="checkbox"><span>Saved only</span></label>
+        <button class="text-button" id="clear-filters" type="button">Reset</button>
+      </div>
+      <p class="results-description" id="results-description">Showing all available records</p>
+      <div class="table-scroll" tabindex="0" aria-label="Scrollable monitoring records table">
+        <table class="records-table">
+          <thead><tr><th scope="col">Monitoring point</th><th scope="col">Ward</th><th scope="col" class="numeric">Water depth</th><th scope="col">Measurement date</th><th scope="col">Source</th><th scope="col"><span class="sr-only">Save record</span></th></tr></thead>
+          <tbody id="records-container" aria-live="polite" aria-busy="true"></tbody>
+        </table>
+      </div>
+      <div class="empty-state" id="empty-state" hidden><h3>No matching records</h3><p>Change the search or filters to view the published dataset.</p><button class="text-button" type="button" id="empty-reset">Reset filters</button></div>
+    </div>
+  </section>
+
+  <section class="analysis-section page-width" id="analysis">
+    <div class="section-heading"><div><p class="section-label">COMPARATIVE VIEW</p><h2>Water depth by monitoring well</h2></div><p class="section-aside">Ground-to-water distance, in metres.</p></div>
+    <div class="chart-frame">
+      <div class="chart-caption"><p>Each bar represents one published monitoring point. A longer bar indicates that the water surface was measured farther below ground at that point.</p><span id="chart-total">0 readings</span></div>
+      <div class="depth-chart" id="depth-chart" role="img" aria-label="Horizontal bar chart comparing water depth across monitoring wells"><p class="chart-empty">Loading measurements…</p></div>
+      <div class="chart-axis"><span>0 m</span><span>10 m</span><span>20 m</span><span>30 m</span><span>35 m</span></div>
+      <p class="chart-note">The scale is fixed at 35 metres to make comparisons between filtered results consistent. Values are displayed at the end of each bar.</p>
+    </div>
+  </section>
+
+  <section class="method-section" id="method">
+    <div class="page-width method-grid">
+      <div><p class="section-label">READING THE DATA</p><h2>Method and limitations</h2></div>
+      <div class="method-copy">
+        <p>The dataset contains nine published readings from nine separately identified monitoring wells. Values were transcribed from the Groundwater Monitoring System pages linked in the table. This is secondary data; the student author did not collect these measurements in the field.</p>
+        <p><strong>What the depth means.</strong> Ground-to-water depth is the distance from the ground reference to the water surface inside a monitored well. A larger value means the water surface is farther below ground at that monitoring point.</p>
+        <p class="safety-note"><strong>Water-safety limitation.</strong> These measurements describe water level only. They do not test bacteria, chemicals or other water-quality indicators and must not be used to determine whether water is safe to drink.</p>
+        <p class="source-reference">Data source: <a href="https://nrm.com.np/golbazaar/tubewell/14" target="_blank" rel="noopener noreferrer">Groundwater Monitoring System — Golbazaar</a>. Administrative reference: <a href="https://www.golbazarmun.gov.np/list-all-ward/" target="_blank" rel="noopener noreferrer">Golbazar Municipality ward directory</a>. Project context: <a href="https://sdgs.un.org/goals/goal6" target="_blank" rel="noopener noreferrer">United Nations SDG 6</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contribute-section" id="contribute">
+    <div class="page-width contribute-grid">
+      <div class="contribute-intro"><p class="section-label">LOCAL CONTRIBUTION</p><h2>Submit a reading</h2><p>Share a measurement only if you can identify where and how it was taken. Entries are stored in this browser and are not added to the public dataset.</p></div>
+      <form class="contribution-form" id="record-form" novalidate>
+        <div class="form-grid">
+          <div class="form-field"><label for="place-name">Monitoring point <b>*</b></label><input id="place-name" name="name" maxlength="70" required placeholder="Well or location name"><small class="field-error" id="name-error"></small></div>
+          <div class="form-field"><label for="tole-name">Area / tole <b>*</b></label><input id="tole-name" name="area" maxlength="60" required placeholder="Area name"><small class="field-error" id="area-error"></small></div>
+          <div class="form-field"><label for="ward-number">Ward <b>*</b></label><select id="ward-number" name="ward" required><option value="">Select ward</option><option value="1">Ward 1</option><option value="2">Ward 2</option><option value="3">Ward 3</option><option value="4">Ward 4</option><option value="5">Ward 5</option><option value="6">Ward 6</option><option value="7">Ward 7</option><option value="8">Ward 8</option><option value="9">Ward 9</option><option value="10">Ward 10</option><option value="11">Ward 11</option><option value="12">Ward 12</option><option value="13">Ward 13</option><option value="14">Ward 14</option></select><small class="field-error" id="ward-error"></small></div>
+          <div class="form-field"><label for="record-category">Record type <b>*</b></label><select id="record-category" name="category" required><option value="">Select type</option><option value="groundwater">Groundwater measurement</option></select><small class="field-error" id="category-error"></small></div>
+          <div class="form-field"><label for="score">Ground-to-water depth (m) <b>*</b></label><input id="score" name="score" type="number" min="0" max="100" step="0.01" inputmode="decimal" required placeholder="e.g. 5.40"><small class="field-error" id="score-error"></small></div>
+          <div class="form-field"><label for="checked-date">Measurement date <b>*</b></label><input id="checked-date" name="date" type="date" required><small class="field-error" id="date-error"></small></div>
+          <div class="form-field form-wide"><label for="record-details">Measurement notes <b>*</b></label><textarea id="record-details" name="details" rows="3" maxlength="300" required placeholder="Explain the measurement and how it was obtained."></textarea><div class="field-meta"><small class="field-error" id="details-error"></small><small id="details-count">0 / 300</small></div></div>
+          <div class="form-field form-wide"><label for="source-type">Source <b>*</b></label><select id="source-type" name="source" required><option value="">Select source</option><option value="Published monitoring data">Published monitoring data</option><option value="Personal measurement">Personal measurement</option><option value="Municipal information">Municipal information</option></select><small class="field-error" id="source-error"></small></div>
         </div>
-        <div class="hero-art" role="img" aria-label="Illustration of a green neighbourhood with homes, trees and a clean street">
-          <div class="art-sun"></div><div class="art-cloud cloud-one"></div><div class="art-cloud cloud-two"></div>
-          <div class="hill hill-back"></div><div class="hill hill-front"></div>
-          <div class="house house-one"><span></span></div><div class="house house-two"><span></span></div>
-          <div class="tree tree-one"><i></i><b></b></div><div class="tree tree-two"><i></i><b></b></div><div class="tree tree-three"><i></i><b></b></div>
-          <div class="street"></div><div class="street-line"></div>
-          <div class="art-label"><span class="label-dot"></span> WATER DATA. LOCAL AWARENESS.</div>
-        </div>
-      </div>
-      <div class="hero-bottom wrap"><span>A STUDENT PROJECT ABOUT LOCAL WATER DATA.</span><span>GOLBAZAR · SIRAHA, NEPAL</span></div>
-    </section>
+        <p class="local-note">Saved on this device only. This form does not publish or transmit your entry.</p>
+        <button class="submit-button" type="submit">Save on this device</button>
+        <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
 
-    <section class="stats-section wrap" aria-labelledby="snapshot-title">
-      <div class="section-kicker">THE GROUNDWATER SNAPSHOT</div>
-      <div class="stats-heading"><h2 id="snapshot-title">What the monitoring record shows.</h2><p>Published measurements from separate monitoring wells across Golbazar Municipality.</p></div>
-      <div class="stats-grid">
-        <article class="stat-card stat-primary"><span class="stat-label">MONITORING READINGS</span><strong id="total-records">0</strong><span class="stat-foot">Published well records</span><span class="stat-symbol" aria-hidden="true">↗</span></article>
-        <article class="stat-card"><span class="stat-label">MONITORING LOCATIONS</span><strong id="area-count">0</strong><span class="stat-foot">Distinct monitoring wells</span><span class="stat-symbol" aria-hidden="true">⌖</span></article>
-        <article class="stat-card"><span class="stat-label">AVERAGE WATER DEPTH</span><strong id="average-score">—</strong><span class="stat-foot">Ground to water · metres</span><span class="stat-symbol" aria-hidden="true">✳</span></article>
-        <article class="stat-card"><span class="stat-label">FAVOURITES</span><strong id="favourite-count">0</strong><span class="stat-foot">Records saved on this device</span><span class="stat-symbol" aria-hidden="true">♡</span></article>
-      </div>
-      <p class="data-status" id="data-status" role="status">Loading local records…</p>
-      <section class="chart-panel" aria-labelledby="chart-title"><div class="chart-heading"><div><span class="section-kicker">AT A GLANCE</span><h3 id="chart-title">Water-depth distribution</h3><p>Share of the currently visible readings grouped by depth range.</p></div><span class="chart-total" id="chart-total">0 readings</span></div><div class="chart-layout"><div class="pie-chart" id="depth-pie" role="img" aria-label="Pie chart showing the distribution of water depth readings"><span id="pie-center">0</span></div><ul class="chart-legend" id="chart-legend" aria-label="Chart legend"></ul></div><p class="chart-note">This chart compares published ground-to-water depth readings across distinct monitoring wells. It is not a water-quality or safety assessment.</p></section>
-      <aside class="ward-fact" aria-label="Official ward information"><div class="fact-mark">11</div><div><span class="fact-eyebrow">A VERIFIED LOCAL FACT</span><strong>Ward 11 is listed as Balkawa</strong><p>Golbazar Municipality’s official directory identifies Ward No. 11 as Balkawa. The monitoring well is also listed at Balkawa, Ward 11.</p><a href="https://www.golbazarmun.gov.np/list-all-ward/" target="_blank" rel="noopener noreferrer">View official ward directory ↗</a></div></aside>
-    </section>
+<footer class="site-footer">
+  <div class="page-width footer-main"><a class="footer-name" href="#top">Groundwater Monitoring in Golbazar</a><p>Student information project · Golbazar Municipality, Siraha, Nepal</p><div class="footer-links"><a href="sources.md">Sources and data provenance</a><a href="README.md">Project notes</a><a href="#top">Back to top ↑</a></div></div>
+  <div class="page-width footer-bottom"><span>UN Sustainable Development Goal 6 · Clean Water and Sanitation</span><span>HTML · CSS · JavaScript</span></div>
+</footer>
 
-    <section class="explore-section" id="explore">
-      <div class="wrap">
-        <div class="section-kicker">EXPLORE THE WARD</div>
-        <div class="explore-heading"><div><h2>Groundwater monitoring points</h2><p>Compare the latest published readings from separately identified wells across Golbazar Municipality.</p></div><span class="record-count" id="result-count">0 RECORDS</span></div>
-        <div class="toolbar">
-          <label class="search-box"><span aria-hidden="true">⌕</span><span class="sr-only">Search observations</span><input id="search-input" type="search" placeholder="Search by date, location or measurement…" autocomplete="off"></label>
-          <label class="select-wrap"><span class="sr-only">Filter by category</span><select id="category-filter"><option value="all">All categories</option><option value="groundwater">Groundwater measurement</option></select></label>
-          <label class="select-wrap"><span class="sr-only">Sort observations</span><select id="sort-select"><option value="newest">Newest checked</option><option value="depth-high">Depth: deepest to shallowest</option><option value="depth-low">Depth: shallowest to deepest</option><option value="name">Place name A–Z</option></select></label>
-          <label class="favourites-toggle"><input id="favourites-only" type="checkbox"><span>♡ Saved only</span></label>
-        </div>
-        <div class="results-meta"><span id="results-description">Showing all available observations</span><button class="clear-button" id="clear-filters" type="button">Clear filters ↺</button></div>
-        <div class="records-grid" id="records-container" aria-live="polite" aria-busy="true"></div>
-        <div class="empty-state" id="empty-state" hidden><span class="empty-icon" aria-hidden="true">⌕</span><h3>No observations yet</h3><p>No readings match your search. Clear the filters to see the published monitoring log.</p><a class="button button-dark" href="#report">Add the first observation</a></div>
-      </div>
-    </section>
-
-    <section class="about-section" id="about">
-      <div class="wrap about-grid">
-        <div><div class="section-kicker">WHY SDG 6?</div><h2>Small local actions.<br><span>Lasting change.</span></h2></div>
-        <div class="about-copy"><p class="about-lead">Safe water and sustainable water management depend on reliable information and responsible local action.</p><p>United Nations Sustainable Development Goal 6 aims to ensure availability and sustainable management of water and sanitation for all. Groundwater monitoring helps communities understand changes in water levels, although water depth alone does not establish drinking-water quality or safety.</p><p>This student project compares published readings from multiple monitoring wells across Golbazar Municipality. Measurements are attributed to the Groundwater Monitoring System and were not personally collected by the student.</p><div class="source-note"><span>↗</span><div><strong>SDG 6 · Clean Water and Sanitation</strong><br><a href="https://sdgs.un.org/goals/goal6" target="_blank" rel="noopener noreferrer">United Nations — Goal 6</a></div></div></div>
-      </div>
-    </section>
-
-    <section class="report-section" id="report">
-      <div class="wrap contribution-wrap">
-        <form class="report-form" id="record-form" novalidate>
-          <div class="contribution-intro"><span class="section-kicker">COMMUNITY CONTRIBUTION</span><h2>Share a local groundwater reading</h2><p>Enter a dated measurement with its location and source. Required fields are marked <b>*</b>.</p><div class="contribution-notice"><strong>Keep it accurate.</strong> Only submit readings you can explain and support. Your entry is saved in this browser only; it is not published online.</div></div><div class="form-heading"><div><span class="form-eyebrow">COMMUNITY CONTRIBUTION</span><h3>Add a water-level reading</h3><p>Fields marked <b>*</b> are required.</p></div><span class="form-step">01 <i>/</i> 03</span></div>
-          <div class="form-section-label"><span>01</span> LOCATION DETAILS</div>
-          <div class="form-row"><label for="place-name">Monitoring point / location <b>*</b></label><input id="place-name" name="name" type="text" maxlength="70" required autocomplete="off" placeholder="e.g. Balkawa tubewell TW-01"><small class="field-error" id="name-error"></small></div>
-          <div class="form-row two-col"><div><label for="tole-name">Tole / area <b>*</b></label><input id="tole-name" name="area" type="text" maxlength="60" required autocomplete="address-level3" placeholder="Enter the local area"><small class="field-error" id="area-error"></small></div><div><label for="ward-number">Ward number <b>*</b></label><select id="ward-number" name="ward" required><option value="">Select ward</option><option value="1">Ward 1</option><option value="2">Ward 2</option><option value="3">Ward 3</option><option value="4">Ward 4</option><option value="5">Ward 5</option><option value="6">Ward 6</option><option value="7">Ward 7</option><option value="8">Ward 8</option><option value="9">Ward 9</option><option value="10">Ward 10</option><option value="11">Ward 11</option><option value="12">Ward 12</option><option value="13">Ward 13</option><option value="14">Ward 14</option></select><small class="field-error" id="ward-error"></small></div></div>
-          <div class="form-section-label"><span>02</span> MEASUREMENT DETAILS</div>
-          <div class="form-row"><label for="record-category">Record type <b>*</b></label><select id="record-category" name="category" required><option value="">Choose a record type</option><option value="groundwater">Groundwater measurement</option></select><small class="field-error" id="category-error"></small></div>
-          <div class="form-row two-col"><div><label for="score">Ground-to-water depth <b>*</b></label><div class="input-with-unit"><input id="score" name="score" type="number" min="0" max="100" step="0.01" required inputmode="decimal" placeholder="e.g. 5.40"><span>metres</span></div><small class="field-hint">Use the distance from ground level to the water surface.</small><small class="field-error" id="score-error"></small></div><div><label for="checked-date">Date measured <b>*</b></label><input id="checked-date" name="date" type="date" required><small class="field-hint">Future dates are not accepted.</small><small class="field-error" id="date-error"></small></div></div>
-          <div class="form-row"><label for="record-details">Measurement notes <b>*</b></label><textarea id="record-details" name="details" rows="4" maxlength="300" required placeholder="Briefly explain how and where this reading was taken…"></textarea><div class="field-meta"><small class="field-hint">Add at least 10 characters. Do not include personal details.</small><small id="details-count" class="character-count">0 / 300</small></div><small class="field-error" id="details-error"></small></div>
-          <div class="form-section-label"><span>03</span> SOURCE & REVIEW</div>
-          <div class="form-row"><label for="source-type">Measurement source <b>*</b></label><select id="source-type" name="source" required><option value="">Select the source</option><option value="Published monitoring data">Published monitoring data</option><option value="Personal measurement">Personal measurement</option><option value="Municipal information">Municipal information</option></select><small class="field-hint">Be ready to identify the publication, measurement method or municipal reference in your notes.</small><small class="field-error" id="source-error"></small></div>
-          <div class="local-save-note"><span aria-hidden="true">🔒</span><p><strong>Saved on this device only</strong><br>This form does not publish your entry online or send it to the municipality.</p></div>
-          <button class="button button-dark submit-button" type="submit">Save contribution <span aria-hidden="true">↗</span></button>
-          <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-    </section>
-  </main>
-  <aside class="chatbot" id="chatbot" aria-label="Website help chatbot"><button class="chat-launcher" id="chat-launcher" type="button" aria-expanded="false" aria-controls="chat-panel">💬 <span>Ask a question</span></button><section class="chat-panel" id="chat-panel" hidden><div class="chat-header"><div><strong>Local Water Watch Help</strong><small>Automated information assistant</small></div><button id="chat-close" type="button" aria-label="Close chat">×</button></div><div class="chat-messages" id="chat-messages" aria-live="polite"><p class="bot-message">Hello! I can explain the groundwater data, themes, chart, or how to contact the municipality. What would you like to know?</p></div><div class="chat-suggestions"><button type="button" data-question="What does water depth mean?">Water depth?</button><button type="button" data-question="Is this water safe to drink?">Water safety?</button><button type="button" data-question="Where does the data come from?">Data source?</button><button type="button" data-question="How can I contact the municipality?">Contact?</button></div><form id="chat-form" class="chat-input-row"><label class="sr-only" for="chat-input">Ask the help assistant</label><input id="chat-input" maxlength="240" placeholder="Type your question…" autocomplete="off" required><button type="submit" aria-label="Send message">Send</button></form><p class="chat-disclaimer">Automated FAQ only; not a live support agent.</p></section></aside>
-  <footer class="site-footer"><div class="wrap footer-top"><a class="brand brand-footer" href="#top"><span class="brand-mark">G</span><span>LOCAL<span class="brand-light"> WATER WATCH</span></span></a><div class="footer-contact"><p>A student project using publicly attributed monitoring data.<br>Golbazar Municipality · Siraha, Nepal</p><strong>Official local contacts</strong><a href="tel:+9779852837013">Ward 11 office: +977 9852837013</a><a href="mailto:golbazarmun11@gmail.com">golbazarmun11@gmail.com</a><a href="tel:+9779852837117">Municipality office: +977 9852837117</a><a href="mailto:info@golbazarmun.gov.np">info@golbazarmun.gov.np</a><small>These are public municipal contacts, not a dedicated support line for this student website.</small></div><a href="#top" class="back-top">BACK TO TOP ↑</a></div><div class="wrap footer-bottom"><span>SDG 6 · CLEAN WATER & SANITATION</span><span>Built with HTML · CSS · JavaScript</span></div></footer>
+<aside class="faq" aria-label="Project questions">
+  <button class="faq-toggle" id="chat-launcher" type="button" aria-expanded="false" aria-controls="chat-panel">Questions?</button>
+  <section class="faq-panel" id="chat-panel" hidden>
+    <div class="faq-head"><strong>Project information</strong><button id="chat-close" type="button" aria-label="Close questions">×</button></div>
+    <div class="chat-messages" id="chat-messages" aria-live="polite"><p class="bot-message">Ask about the measurements, data source, chart or water safety.</p></div>
+    <div class="faq-prompts"><button type="button" data-question="What does water depth mean?">What is water depth?</button><button type="button" data-question="Where does the data come from?">Data source</button><button type="button" data-question="Is this water safe to drink?">Water safety</button></div>
+    <form id="chat-form" class="chat-input-row"><label class="sr-only" for="chat-input">Ask a question</label><input id="chat-input" maxlength="240" placeholder="Ask a question" autocomplete="off" required><button type="submit">Send</button></form>
+    <p class="faq-disclaimer">Automated FAQ · not a live support service.</p>
+  </section>
+</aside>
 </body>
 </html>
